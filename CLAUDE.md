@@ -197,6 +197,13 @@ Marketing site for **iDokon** (shop POS software, Uzbekistan). React 19 + Vite 6
       "Jury (blind critic, one page, no extra axe install, scored before the last fixes): 6.7/10 (design 6.8, usability 7.0, creativity 6.2, content 6.5). Fixed after: hover states, nav focus ring, apostrophes, film fade, closing reveal contrast. Open: server HTML is empty until JavaScript runs; product screenshots contain test data and Russian UI.",
       "Checks: build, i18n (224 keys), 8 API tests, 24 e2e (1 skipped offline); no overflow, clipped headings or controls, or layout shift in uz/ru/en at 360/375/1024/1440. Lighthouse mobile 92-98 performance, 100 accessibility/best practices/SEO; desktop 100 in all four. Hallmark sloplint static tier clean (render tier not run)."
     ]
+  },
+  {
+    "date": "2026-12-01",
+    "summary": "Owner confirmed the phone number +998 99 113 09 99.",
+    "changes": [
+      "The repo already uses it; the public idokon.uz links +998 99 118 09 99 and is the one that is wrong. Teardown note updated; no site code changed."
+    ]
   }
 ]
 ```
