@@ -39,12 +39,12 @@ export const PosInteractiveShowcase = ({ t, onOpenLightbox }) => {
   return (
     <section id="software" className="section">
       <div className="wrap">
-        <div className="flex flex-col gap-8 lg:flex-row lg:items-end lg:justify-between">
+        <div className="flex flex-col gap-8">
           <header className="head">
             <h2 className="t-h2">{s.title}</h2>
             <p className="t-lead">{s.lead}</p>
           </header>
-          <div role="tablist" aria-label={s.tablist} onKeyDown={onKey} className="segmented no-scrollbar max-w-full self-start overflow-x-auto lg:self-auto">
+          <div role="tablist" aria-label={s.tablist} onKeyDown={onKey} className="segmented no-scrollbar max-w-full self-start overflow-x-auto">
             {TABS.map((x, n) => (
               <button
                 key={x.id} ref={(el) => (refs.current[n] = el)} role="tab" id={`tab-${x.id}`} type="button"

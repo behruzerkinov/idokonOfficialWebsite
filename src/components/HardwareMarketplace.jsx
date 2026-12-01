@@ -28,7 +28,7 @@ export const HardwareMarketplace = ({ lang, t, picked, onTogglePick, onClearPick
               return (
                 <li key={p.id} className="cell" data-on={on || undefined}>
                   <button type="button" onClick={() => onOpenSpecs(p)} className="block text-left" title={e.details}>
-                    <div className="m-2 overflow-hidden rounded-lg bg-white">
+                    <div className="m-2 overflow-hidden rounded-2xl bg-white">
                       <Img name={p.image} kind="hardware" alt={title} sizes="(min-width: 1024px) 260px, (min-width: 640px) 30vw, 45vw" />
                     </div>
                     <div className="px-3 pt-1 sm:px-4">

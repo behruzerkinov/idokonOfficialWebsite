@@ -43,11 +43,11 @@ export const translations = {
     "how": {
       "title": "Qanday boshlanadi",
       "lead": "Uch qadam. Texnik bilim kerak emas.",
-      "s1_title": "Qo'ng'iroq yoki ariza",
-      "s1_desc": "Telefon qiling, Telegramda yozing yoki shaklni to'ldiring.",
-      "s2_title": "Biz o'rnatamiz va ma'lumotlaringizni ko'chiramiz",
-      "s2_desc": "Dasturni o'rnatamiz, 1C yoki Excel'dagi tovarlaringizni o'zimiz ko'chiramiz.",
-      "s3_title": "Kassirlaringizni o'rgatamiz va yoningizda bo'lamiz",
+      "s1_title": "Qo‘ng‘iroq yoki ariza",
+      "s1_desc": "Telefon qiling, Telegramda yozing yoki shaklni to‘ldiring.",
+      "s2_title": "Biz o‘rnatamiz va ma’lumotlaringizni ko‘chiramiz",
+      "s2_desc": "Dasturni o‘rnatamiz, 1C yoki Excel’dagi tovarlaringizni o‘zimiz ko‘chiramiz.",
+      "s3_title": "Kassirlaringizni o‘rgatamiz va yoningizda bo‘lamiz",
       "s3_desc": "Birinchi kundan boshlab savollaringizga javob beramiz."
     },
     "software": {
@@ -81,28 +81,28 @@ export const translations = {
       "s3_desc": "Sodda, tez va tejamkor boshqaruv"
     },
     "care": {
-      "title": "Biz sizning yoningizda bo'lamiz",
-      "lead": "Dastur sotib olish — boshlanishi xolos. Asosiy ish o'rnatish, o'rgatish va yordamdan keyin boshlanadi.",
+      "title": "Biz sizning yoningizda bo‘lamiz",
+      "lead": "Dastur sotib olish — boshlanishi xolos. Asosiy ish o‘rnatish, o‘rgatish va yordamdan keyin boshlanadi.",
       "migration": {
-        "title": "Ma'lumotlarni ko'chiramiz",
-        "desc": "1C yoki Excel'dagi tovarlaringizni o'zimiz ko'chiramiz."
+        "title": "Ma’lumotlarni ko‘chiramiz",
+        "desc": "1C yoki Excel’dagi tovarlaringizni o‘zimiz ko‘chiramiz."
       },
       "training": {
-        "title": "Har bir yangi kassirni o'rgatamiz",
-        "desc": "Kassir almashdimi? Bepul kurs havolasini yuboring yoki yordamga qo'ng'iroq qiling — yangi xodim tez o'rganadi."
+        "title": "Har bir yangi kassirni o‘rgatamiz",
+        "desc": "Kassir almashdimi? Bepul kurs havolasini yuboring yoki yordamga qo‘ng‘iroq qiling — yangi xodim tez o‘rganadi."
       },
       "support": {
         "title": "Tezkor yordam",
-        "desc": "Savol yoki xatolik bo'lsa, odam bilan gaplashasiz.",
+        "desc": "Savol yoki xatolik bo‘lsa, odam bilan gaplashasiz.",
         "hours": "Ish vaqti"
       }
     },
     "equipment": {
       "title": "Savdo uchun zarur qurilmalar to‘plami",
       "lead": "Kassa sistemasini to‘liq ishga tushirish uchun kerakli barcha qurilmalarni bir joydan oling.",
-      "kitBtn": "Tanlab berishingizni so'rayman",
-      "kitMessage": "Qurilmalar to'plamini tanlab bering.",
-      "details": "Batafsil ma'lumot",
+      "kitBtn": "Tanlab berishingizni so‘rayman",
+      "kitMessage": "Qurilmalar to‘plamini tanlab bering.",
+      "details": "Batafsil ma’lumot",
       "close": "Yopish",
       "parameters": "Parametrlar:",
       "cat": {
@@ -123,7 +123,7 @@ export const translations = {
     "pricing": {
       "title": "Biznesingizga mos tarifni tanlang",
       "lead": "Kichik do‘kondan katta savdo tarmog‘igacha — kerakli imkoniyatlar uchun aniq reja.",
-      "periodLabel": "To'lov davri",
+      "periodLabel": "To‘lov davri",
       "period1": "1 oy",
       "period6": "6 oy",
       "period12": "12 oy",
@@ -223,7 +223,7 @@ export const translations = {
       "name": "Ismingiz",
       "namePh": "Masalan: Jasur",
       "phone": "Telefon raqamingiz",
-      "storeType": "Do'kon turi",
+      "storeType": "Do‘kon turi",
       "storeTypeNone": "Tanlang",
       "plan": "Tarif",
       "planNone": "Hali tanlamadim",
@@ -233,18 +233,18 @@ export const translations = {
       "submit": "Yuborish",
       "sending": "Yuborilmoqda...",
       "errName": "Ismingizni kiriting (kamida 2 harf)",
-      "errPhone": "Telefon raqamni to'liq kiriting: +998 dan keyin 9 raqam",
-      "privacy": "Yuborish orqali siz bilan bog'lanishimizga rozilik bildirasiz.",
+      "errPhone": "Telefon raqamni to‘liq kiriting: +998 dan keyin 9 raqam",
+      "privacy": "Yuborish orqali siz bilan bog‘lanishimizga rozilik bildirasiz.",
       "successTitle": "Qabul qilindi!",
-      "successDesc": "Ish vaqtida tez qayta qo'ng'iroq qilamiz.",
-      "again": "Yana so'rov yuborish",
-      "failTitle": "Yuborib bo'lmadi",
-      "failDesc": "Iltimos, qo'ng'iroq qiling yoki Telegramda yozing:",
-      "offlineDesc": "Qo'ng'iroq qiling yoki Telegramda yozing."
+      "successDesc": "Ish vaqtida tez qayta qo‘ng‘iroq qilamiz.",
+      "again": "Yana so‘rov yuborish",
+      "failTitle": "Yuborib bo‘lmadi",
+      "failDesc": "Iltimos, qo‘ng‘iroq qiling yoki Telegramda yozing:",
+      "offlineDesc": "Qo‘ng‘iroq qiling yoki Telegramda yozing."
     },
     "demoModal": {
-      "title": "Bepul demo so'rash",
-      "subtitle": "Demo uchun qo'ng'iroq qiling yoki Telegramda yozing."
+      "title": "Bepul demo so‘rash",
+      "subtitle": "Demo uchun qo‘ng‘iroq qiling yoki Telegramda yozing."
     },
     "lightbox": {
       "close": "Yopish"
@@ -259,7 +259,7 @@ export const translations = {
       "faq": "FAQ"
     },
     "sticky": {
-      "call": "Qo'ng'iroq",
+      "call": "Qo‘ng‘iroq",
       "telegram": "Telegram"
     },
     "closing": {

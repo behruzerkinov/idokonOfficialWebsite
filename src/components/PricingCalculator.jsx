@@ -44,8 +44,7 @@ export const PricingCalculator = ({ t, lang, onSelectPlan }) => {
             return (
               <article
                 key={plan.id}
-                className="card relative flex flex-col p-6 sm:p-7"
-                style={on ? { boxShadow: 'inset 0 0 0 2px var(--fg)' } : undefined}
+                className={`card relative flex flex-col p-6 sm:p-8 ${on ? 'stage-card' : ''}`}
                 aria-label={on ? `${info.name} · ${pr.popular}` : info.name}
               >
                 <div className="flex items-baseline justify-between gap-3">
@@ -54,7 +53,7 @@ export const PricingCalculator = ({ t, lang, onSelectPlan }) => {
                 </div>
                 <p className="t-small mt-1 lg:min-h-[3em]">{info.subtitle}</p>
                 <p className="mt-6 flex flex-wrap items-baseline gap-x-2">
-                  <NumberRoll value={Math.round(total / p.months)} className="text-[36px] font-semibold leading-none tracking-[-0.02em]" />
+                  <NumberRoll value={Math.round(total / p.months)} className="text-[clamp(2.5rem,2rem+1.6vw,3.25rem)] font-extrabold leading-none tracking-[-0.03em]" />
                   <span className="fg-3 text-[14px]">{currencyLabel(lang)} / {pr.perMonth}</span>
                 </p>
                 <p className="t-small mt-2 h-5">{period !== 'monthly' && <>{pr.total}: <span className="num">{formatPrice(total, lang)}</span></>}</p>

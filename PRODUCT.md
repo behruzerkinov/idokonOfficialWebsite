@@ -31,7 +31,7 @@ Built in with the systems Uzbek shops already have to use: payments through Clic
 - Copy in uz (default), ru and en with identical keys (`bun run check:i18n`).
 - iDokon does not have: interactive course tasks, an E-imzo SMS notification system, a customer rating badge. Never mention them.
 - Lead form is off (`SITE.leadsEnabled = false`): visitors see call and Telegram buttons.
-- Light/dark toggle only, dark is the default. No theme studio or palette editor.
+- Light/dark toggle only; the default follows the device. No theme studio or palette editor.
 - Stack: React 19 + Vite 6 + Tailwind 3, bun; runtime dependencies react and react-dom only. Repo rules and checks live in `CLAUDE.md`.
 
 ## Brand Commitments

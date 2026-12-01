@@ -208,11 +208,29 @@ test('mobile gallery: real screenshots, platform switch', async ({ page }) => {
   await page.setViewportSize({ width: 1440, height: 900 });
   await page.goto('/');
   const g = page.locator('#mobile-app');
-  await g.scrollIntoViewIfNeeded();
-  await expect(g.locator('img[alt^="iOS"]')).toHaveCount(3);
+  await g.locator('.film-track').waitFor();
+  const video = g.locator('video');
+  const goTo = (p) => page.evaluate((k) => { const el = document.querySelector('.film-track'); scrollTo({ top: el.getBoundingClientRect().top + scrollY - 60 + k * (el.offsetHeight - innerHeight + 60), behavior: 'instant' }); }, p);
+  await goTo(0.05);
+  await expect(video).toHaveAttribute('src', '/film/ios-960.mp4');
+  await expect(g.locator('.film-step').nth(0)).toHaveAttribute('aria-current', 'step');
+  await goTo(0.9);
+  await expect(g.locator('.film-step').nth(2)).toHaveAttribute('aria-current', 'step');
+  await expect.poll(() => video.evaluate((v) => v.currentTime)).toBeGreaterThan(4.5);
+  await goTo(0.05);
+  await expect.poll(() => video.evaluate((v) => v.currentTime)).toBeLessThan(1);
   await g.getByRole('button', { name: 'Android', exact: true }).click();
-  await expect(g.locator('img[alt^="Android"]')).toHaveCount(3);
-  await expect(g.locator('source[type="image/avif"]').first()).toHaveAttribute('srcset', /-300\.avif 300w/);
+  await expect(video).toHaveAttribute('src', '/film/android-960.mp4');
+});
+
+test('one sale film: reduced motion shows the still with all three steps', async ({ page }) => {
+  await page.emulateMedia({ reducedMotion: 'reduce' });
+  await page.setViewportSize({ width: 1440, height: 900 });
+  await page.goto('/');
+  const g = page.locator('#mobile-app');
+  await g.locator('.film-frame img').waitFor();
+  await expect(g.locator('video')).toHaveCount(0);
+  await expect(g.locator('.film-frame img')).toHaveAttribute('src', '/film/ios-poster.webp');
 });
 
 test('theme: follows the device until the visitor picks one', async ({ page }) => {

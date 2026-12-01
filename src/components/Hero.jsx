@@ -19,8 +19,8 @@ export const Hero = ({ t, onOpenDemo, onOpenLightbox }) => {
     <section id="home" className="pt-[calc(60px+clamp(3rem,7vw,6rem))]">
       <div className="wrap">
         <div className="relative">
-          <div className="max-w-[760px]">
-            <h1 className="t-display max-w-[14ch]">{h.titleStart} {h.titleHighlight} {h.titleEnd}</h1>
+          <div className="max-w-[780px]">
+            <h1 className="t-display max-w-[13ch]">{h.titleStart} <span style={{ color: 'var(--accent)' }}>{h.titleHighlight}</span> {h.titleEnd}</h1>
             <p className="t-lead mt-6 max-w-[46ch]">{h.subtitle}</p>
             <ul className="mt-5 flex flex-wrap gap-x-5 gap-y-1.5 text-[14px] fg-2">
               {meta.map((m) => (

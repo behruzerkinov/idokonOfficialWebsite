@@ -1,102 +1,99 @@
 ---
 name: iDokon
-description: Shop POS software for Uzbekistan, presented in a calm, data-first CRM register.
+description: "Shop POS software for Uzbekistan: one sale, followed to the last so'm."
 colors:
-  bg: "#121212"
-  bg-light: "#ffffff"
-  surface: "#1a1a1a"
-  surface-light: "#ffffff"
-  muted: "#242424"
-  muted-light: "#f2f2f2"
-  fg: "#f2f2f2"
-  fg-light: "#222222"
-  fg-2: "#ababab"
-  fg-2-light: "#636363"
-  line: "#333333"
-  line-light: "#dddddd"
-  control: "#767676"
-  control-light: "#8a8a8a"
+  bg: "#0e120f"
+  bg-light: "#eef1ea"
+  card: "#171d18"
+  card-light: "#ffffff"
+  raised: "#232b24"
+  raised-light: "#e2e8dd"
+  fg: "#eef2ea"
+  fg-light: "#0e120f"
+  fg-2: "#a9b3a8"
+  fg-2-light: "#454f47"
+  line: "rgb(238 242 234 / 0.13)"
+  line-light: "rgb(14 18 15 / 0.13)"
+  control: "#758076"
+  control-light: "#7d877e"
   accent: "#2fbf6b"
   accent-light: "#0b7a3e"
   accent-hover: "#4bcb80"
   accent-hover-light: "#096834"
   accent-ink: "#08190f"
   accent-ink-light: "#ffffff"
+  stage: "#0c2418"
+  on-stage: "#eef6ee"
+  on-stage-2: "#a9c4b2"
+  stage-accent: "#4fd989"
+  stage-accent-hover: "#6ee3a0"
+  stage-ink: "#06200f"
+  stage-line: "rgb(238 246 238 / 0.16)"
   screen-white: "#ffffff"
   backdrop: "rgb(12 11 10 / 0.55)"
 typography:
-  display: { fontFamily: "Onest", fontSize: "clamp(2.125rem, 1.35rem + 3.3vw, 3.5rem)", fontWeight: 600, lineHeight: 1.1, letterSpacing: "-0.03em" }
-  headline: { fontFamily: "Onest", fontSize: "clamp(1.625rem, 1.25rem + 1.5vw, 2.25rem)", fontWeight: 600, lineHeight: 1.2, letterSpacing: "-0.02em" }
-  title: { fontFamily: "Onest", fontSize: "clamp(1.1875rem, 1.1rem + 0.35vw, 1.375rem)", fontWeight: 600, lineHeight: 1.3 }
-  menu: { fontFamily: "Onest", fontSize: "18px", fontWeight: 500 }
+  display: { fontFamily: "Onest", fontSize: "clamp(2.625rem, 1.1rem + 6.4vw, 6.25rem)", fontWeight: 850, lineHeight: 0.98, letterSpacing: "-0.038em" }
+  headline: { fontFamily: "Onest", fontSize: "clamp(2rem, 1.2rem + 2.8vw, 3.5rem)", fontWeight: 800, lineHeight: 1.04, letterSpacing: "-0.03em" }
+  title: { fontFamily: "Onest", fontSize: "clamp(1.25rem, 1.1rem + 0.6vw, 1.625rem)", fontWeight: 700, lineHeight: 1.2 }
   body: { fontFamily: "Onest", fontSize: "16px", fontWeight: 400, lineHeight: 1.6 }
-  list: { fontFamily: "Onest", fontSize: "15px", fontWeight: 400, lineHeight: 1.5 }
   label: { fontFamily: "Onest", fontSize: "14px", fontWeight: 500, lineHeight: 1.5 }
   caption: { fontFamily: "Onest", fontSize: "12px", fontWeight: 400, lineHeight: 1.4 }
 rounded:
   focus: "6px"
-  sm: "8px"
-  md: "12px"
-  card: "16px"
+  shot: "12px"
+  photo: "16px"
+  card: "24px"
   pill: "999px"
 spacing:
-  section: "clamp(4rem, 8vw, 6.5rem)"
+  section: "clamp(4.5rem, 9vw, 8rem)"
   container: "1200px"
   header: "60px"
 ---
 
 # Design System: iDokon
 
-Reference: the owner's screenshot of the Airbnb host calendar (2026-12-01). We take its structure and restraint, not its brand, colour or font. Source of truth: `src/index.css`.
+Source of truth: `src/index.css`. Redesigned on 2026-12-01 from the site's meaning, replacing the CRM look of the same day.
 
-## Direction
+## Concept
 
-A calm, data-first work tool. White (or near-black) surfaces, strong text, thin lines, large clear figures. The interface stays quiet so that names and money are what you read. It replaced the Tashkent Metro design (line-map navigation, Unbounded, till digits, cobalt tile hall).
+**Idea:** one sale, followed to the last so'm. **Anchor:** the owner's line "Savdoni aniq raqamlar bilan boshqaring" and the proverb "Hisobli do‘st ayrilmas", proven by real screens and real prices. **Signature:** scrolling plays one sale (catalogue, cart, payment) on the phone, forwards and backwards. **Motion verb:** the visitor drives it; nothing runs on its own.
 
-## Theme
+## Who did what (one skill per job)
 
-- Follows the device by default, including live changes. The one toggle stores the visitor's own choice (`idokon_theme`).
-- `index.html` sets the `dark` class before paint; colours are declared once with `light-dark()`. No palette editor.
+| Skill | Section or job |
+|---|---|
+| awwwards | concept, page order, opening screen and display type |
+| awesome-design-md | token structure, borrowed from its Wise study (heavy near-black display, sage-tinted ground, large radii, pill buttons); the green and font stay iDokon's |
+| animate | the sale film, `scripts/film.mjs`: deterministic frames from the owner's real screenshots, no text |
+| oil-motion | scroll-scrubbed playback (`MobileAppSection.jsx`): all-keyframe video, one seek at a time, still image for reduced motion or data saver |
+| hallmark | features, business types, popular plan |
+| design-taste-frontend | software screens and hardware catalogue: real product images, equal edges |
+| clone-site | analysis of the public idokon.uz to check facts (`docs/teardown-idokon.uz.md`) |
+| react-bits | the closing line's word-by-word reveal, rebuilt in CSS |
+| impeccable | records and design detector |
+| jury | independent score |
 
 ## Colour
 
-| Token | Light | Dark | Use |
-|---|---|---|---|
-| `--bg` | `#ffffff` | `#121212` | page |
-| `--card` | `#ffffff` | `#1a1a1a` | cards, fields |
-| `--raised` | `#f2f2f2` | `#242424` | hover |
-| `--fg` | `#222222` | `#f2f2f2` | text, selection outline, active tab, focus ring |
-| `--fg-2` | `#636363` | `#ababab` | secondary text |
-| `--line` | `#dddddd` | `#333333` | hairlines |
-| `--control` | `#8a8a8a` | `#767676` | field borders |
-| `--accent` | `#0b7a3e` | `#2fbf6b` | main action, chips, links |
+Sage-tinted ground, white cards, near-black text, one green. Contrast (light / dark): text 16.4 / 16.6, secondary text 7.0 / 8.3, text on green 5.4 / 7.6.
 
-Contrast (light / dark): text 15.9 / 16.7; secondary text 6.0 / 8.2; text on green 5.4 / 7.6; field border 3.5 / 3.8.
-
-Selection (highlighted plan, picked device, active tab) is drawn in `--fg`, not green. White (`--screen-white`) sits only behind product screenshots and hardware photos.
+**The stage** (`--stage`, deep green, same in both themes) is used only for the sale film, the popular plan and the closing. `.stage-card` re-points the tokens, so components inside need no theme branches. The theme follows the device until the visitor uses the toggle.
 
 ## Type
 
-Onest only, self-hosted (latin, latin-ext, cyrillic). `font-display: optional`, except Cyrillic: `swap`, preloaded when Russian is saved. Weights 400, 500, 600. No second typeface. Rolling totals and prices use tabular digits.
+Onest only, self-hosted, variable 400 to 900. The display (850) and headlines (800) carry the page; body stays 400. `font-display: optional`, except Cyrillic (`swap`, preloaded when Russian is saved).
 
-## Space and shape
+## Shape and layout
 
-4px base. Radius: 8px buttons and fields, 12px screenshots and the picked cell, 16px cards and dialogs, full pill for secondary buttons and chips. Sections are separated by a hairline, not by background bands. No shadows on page content; only menus, dialogs and phone images float.
+24px cards without borders or shadows, pill buttons, 12px screenshots. Layout changes by section: headline over product (hero), one-idea rows (features), large lines (business types), cell grid with a side total (hardware), pinned film (phone app), three plans with Premium on the stage, centred closing.
 
-## Components
+## Motion
 
-- **Top bar:** 60px, plain links, the current section underlined 2px in `--fg`. The phone menu is ruled rows.
-- **Buttons:** primary is green with 8px corners, secondary is a hairline pill; 44px tall (36px small).
-- **Underline tabs** (`.segmented` / `.seg`): billing periods, software screens, phone platform.
-- **Cell grid** (`.cells` / `.cell`): the hardware catalogue, 2 columns on phones and 3 from 640px, shared hairlines; a picked cell gets a 2px `--fg` outline.
-- **Side panel:** the running hardware total, sticky beside the grid from 1024px, below it on phones.
-- **Cards:** hairline, 16px. The popular plan has a 2px `--fg` outline and a green chip.
-- **Fields:** 48px, `--control` border, 2px `--fg` on focus.
-- **Motion:** unchanged: number roll, tab cross-fade, dialog fade, FAQ height, image fade, mobile call bar. Reduced motion collapses all of it.
+Scroll-driven film, digit roll, tab cross-fade, closing-word reveal (CSS view timeline), dialog fade, FAQ height, image fade, mobile call bar. Everything is visible and still under reduced motion. Runtime dependencies stay react and react-dom.
 
 ## Do and don't
 
-- Do keep green for actions, links and status chips.
-- Do draw selection in `--fg`.
-- Don't add a second typeface or weights above 600.
-- Don't add eyebrow labels above headings, coloured section bands or card shadows.
+- Do show real screens, real hardware and real prices only.
+- Do keep green for actions, the headline's key phrase and status.
+- Don't add a second typeface, eyebrow labels, card shadows or a fourth use of the stage.
+- Don't put text inside the film; captions are HTML so all three languages share one video.

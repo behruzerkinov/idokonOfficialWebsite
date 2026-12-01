@@ -11,10 +11,10 @@ Mode: Persuade. Audience: small shop owners in Uzbekistan, Uzbek first, mostly o
 
 ## Direction contract
 
-Replaced on 2026-12-01 at the owner's request: typography, fonts and design system "like a CRM program", from an Airbnb host calendar reference.
+THESIS: One sale, followed to the last so'm (2026-12-01).
 
-THESIS: The site looks like the tool it sells: quiet surfaces, hairlines, underline tabs, large clear figures. Hardware is a cell grid with the running total in a side panel.
+FIRST VIEWPORT: A very large left-aligned headline with the key phrase in green, one sentence, the two actions, the proverb card on wide screens, then the real till and phone.
 
-FIRST VIEWPORT: A left-aligned headline with the demo and contact actions, the proverb as a hairline card beside it on wide screens, then the real till with the phone payment screen.
+SIGNATURE: Scrolling plays one sale on the phone.
 
 RECORD: DESIGN.md.

@@ -28,7 +28,7 @@ export const SITE = {
   },
 };
 
-const CURRENCY_LABEL = { uz: "so'm", ru: 'сум', en: 'UZS' };
+const CURRENCY_LABEL = { uz: 'so‘m', ru: 'сум', en: 'UZS' };
 // Grouping with a narrow no-break space (100 000), the way prices are written in Uzbekistan, identical in every browser.
 export const formatNum = (n) => Math.round(n).toString().replace(/\B(?=(\d{3})+(?!\d))/g, ' ');
 

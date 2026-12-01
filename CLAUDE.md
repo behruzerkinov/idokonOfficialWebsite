@@ -20,7 +20,8 @@ Marketing site for **iDokon** (shop POS software, Uzbekistan). React 19 + Vite 6
 
 - `src/data/site.js`: facts (phones, links, plans and prices, claims, `leadsEnabled`), `formatNum` / `formatPrice`.
 - `src/data/translations.js`: all copy, same keys in every language (`bun run check:i18n`).
-- `src/index.css`: CRM-style tokens (light-dark), Onest only at 400/500/600, type scale, cards, buttons, underline tabs, cell grid, hero stage, dialogs, FAQ, `NumberRoll`.
+- `src/index.css`: tokens (light-dark plus the `--stage` green), Onest only (400–900), type scale, cards, buttons, underline tabs, cell grid, hero, sale film, closing reveal, dialogs, FAQ, `NumberRoll`.
+- `scripts/film.mjs` (needs ffmpeg and Chrome): renders the one-sale films in `public/film/` from `assets/phones/`; its stage colour must match `--stage`.
 - `public/fonts/`: self-hosted Onest (latin, latin-ext, cyrillic), OFL; Latin: `font-display: optional` + preload. Cyrillic: `swap`, preloaded by `index.html` when Russian is saved.
 - `src/components/Img.jsx` + `scripts/images.mjs` (`bun run images`, needs ffmpeg): masters live in `assets/` (screens, hardware, phones), responsive AVIF/WebP go to `public/img/`; phone screenshots keep their transparency (AVIF alpha plane). Every image has width/height; lazy ones fade in once decoded.
 - `src/components/icons.jsx`: inline line icons (Lucide paths), no icon package.
@@ -181,6 +182,20 @@ Marketing site for **iDokon** (shop POS software, Uzbekistan). React 19 + Vite 6
       "Cause: the Cyrillic file was requested only once Russian text appeared, too late for font-display: optional, so most Russian text stayed in the system font.",
       "Cyrillic now uses font-display: swap, and index.html preloads it when Russian is the saved language.",
       "Checks: build, i18n, 8 API tests, 23 e2e (1 skipped offline). With Russian saved on throttled fast 4G, slow 4G and a very slow connection at 360/375/1440: hero lead all Onest, CLS 0, no overflow. Switching uz to ru also renders Onest."
+    ]
+  },
+  {
+    "date": "2026-12-01",
+    "summary": "Redesign from the site's meaning ('one sale, followed to the last so'm') with ten new global design skills, one job each; scroll-driven one-sale film.",
+    "changes": [
+      "Installed globally (~/.claude/skills): awwwards, jury, hallmark, design-taste-frontend (its automatic Stop hook removed), clone-site (+ dom-clone, remix-site, shader-extract), oil-motion, animate, plus local wrappers awesome-design-md and react-bits; impeccable was already installed. Left out: AnyMachine, Blender to Web and Blueprint (they need Blender).",
+      "Look: sage-tinted ground, white 24px cards, pill buttons, Onest 400-900 with an 850 display, one deep-green stage for the film, the popular plan and the closing. Skill-to-section map in DESIGN.md.",
+      "Film: scripts/film.mjs renders one sale (catalog, cart, payment) from the real iOS and Android screenshots; scrolling scrubs it; reduced motion or data saver shows a still. Replaces the three-phone gallery.",
+      "Features as large ruled rows, business types as large lines, closing words revealed by a CSS view timeline; software tabs moved under the heading so none is cut off.",
+      "Uzbek copy: apostrophes unified to the o‘ / g‘ and ’ forms (spelling only).",
+      "docs/teardown-idokon.uz.md: the public idokon.uz links +998 99 118 09 99, this repo has +998 99 113 09 99. Owner to confirm; nothing changed.",
+      "Jury (blind critic, one page, no extra axe install, scored before the last fixes): 6.7/10 (design 6.8, usability 7.0, creativity 6.2, content 6.5). Fixed after: hover states, nav focus ring, apostrophes, film fade, closing reveal contrast. Open: server HTML is empty until JavaScript runs; product screenshots contain test data and Russian UI.",
+      "Checks: build, i18n (224 keys), 8 API tests, 24 e2e (1 skipped offline); no overflow, clipped headings or controls, or layout shift in uz/ru/en at 360/375/1024/1440. Lighthouse mobile 92-98 performance, 100 accessibility/best practices/SEO; desktop 100 in all four. Hallmark sloplint static tier clean (render tier not run)."
     ]
   }
 ]
