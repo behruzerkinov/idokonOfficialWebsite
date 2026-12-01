@@ -21,7 +21,7 @@ Marketing site for **iDokon** (shop POS software, Uzbekistan). React 19 + Vite 6
 - `src/data/site.js`: facts (phones, links, plans and prices, claims, `leadsEnabled`), `formatNum` / `formatPrice`.
 - `src/data/translations.js`: all copy, same keys in every language (`bun run check:i18n`).
 - `src/index.css`: CRM-style tokens (light-dark), Onest only at 400/500/600, type scale, cards, buttons, underline tabs, cell grid, hero stage, dialogs, FAQ, `NumberRoll`.
-- `public/fonts/`: self-hosted Onest (latin, latin-ext, cyrillic), OFL; `font-display: optional` + preload, so no swap shift.
+- `public/fonts/`: self-hosted Onest (latin, latin-ext, cyrillic), OFL; Latin: `font-display: optional` + preload. Cyrillic: `swap`, preloaded by `index.html` when Russian is saved.
 - `src/components/Img.jsx` + `scripts/images.mjs` (`bun run images`, needs ffmpeg): masters live in `assets/` (screens, hardware, phones), responsive AVIF/WebP go to `public/img/`; phone screenshots keep their transparency (AVIF alpha plane). Every image has width/height; lazy ones fade in once decoded.
 - `src/components/icons.jsx`: inline line icons (Lucide paths), no icon package.
 - `src/components/BelowFold.jsx`: everything under the hero, one lazy chunk.
@@ -172,6 +172,15 @@ Marketing site for **iDokon** (shop POS software, Uzbekistan). React 19 + Vite 6
     "summary": "Design checker: ignore three false broken-image warnings.",
     "changes": [
       ".impeccable/config.json ignores broken-image in HardwareMarketplace.jsx and Hero.jsx: the flagged tags are the <Img> component, which sets a real src. No site code changed."
+    ]
+  },
+  {
+    "date": "2026-12-01",
+    "summary": "Russian text now renders in Onest on the first visit.",
+    "changes": [
+      "Cause: the Cyrillic file was requested only once Russian text appeared, too late for font-display: optional, so most Russian text stayed in the system font.",
+      "Cyrillic now uses font-display: swap, and index.html preloads it when Russian is the saved language.",
+      "Checks: build, i18n, 8 API tests, 23 e2e (1 skipped offline). With Russian saved on throttled fast 4G, slow 4G and a very slow connection at 360/375/1440: hero lead all Onest, CLS 0, no overflow. Switching uz to ru also renders Onest."
     ]
   }
 ]

@@ -77,7 +77,7 @@ Selection (highlighted plan, picked device, active tab) is drawn in `--fg`, not 
 
 ## Type
 
-Onest only, self-hosted (latin, latin-ext, cyrillic), `font-display: optional`. Weights 400, 500, 600. No second typeface. Rolling totals and prices use tabular digits.
+Onest only, self-hosted (latin, latin-ext, cyrillic). `font-display: optional`, except Cyrillic: `swap`, preloaded when Russian is saved. Weights 400, 500, 600. No second typeface. Rolling totals and prices use tabular digits.
 
 ## Space and shape
 
