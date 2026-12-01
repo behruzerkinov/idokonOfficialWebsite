@@ -25,7 +25,7 @@ Marketing site for **iDokon** (shop POS software, Uzbekistan). React 19 + Vite 6
 - `public/fonts/`: self-hosted Onest (latin, latin-ext, cyrillic), OFL; Latin: `font-display: optional` + preload. Cyrillic: `swap`, preloaded by `index.html` when Russian is saved.
 - `src/components/Img.jsx` + `scripts/images.mjs` (`bun run images`, needs ffmpeg): masters live in `assets/` (screens, hardware, phones), responsive AVIF/WebP go to `public/img/`; phone screenshots keep their transparency (AVIF alpha plane). Every image has width/height; lazy ones fade in once decoded.
 - `src/components/icons.jsx`: inline line icons (Lucide paths), no icon package.
-- `src/components/BelowFold.jsx`: everything under the hero, one lazy chunk.
+- `src/components/BelowFold.jsx`: everything under the hero, one lazy chunk; the page is a stack of rounded panels (`.panel`, `.tile` in `index.css`), order in DESIGN.md.
 - `src/lib/scroll.js`: in-page navigation (`scrollToId`); `src/lib/theme.js`: device theme + toggle.
 - `api/lead.js`: lead delivery to Telegram (off while `SITE.leadsEnabled` is false).
 - `PRODUCT.md` (product truth), `DESIGN.md` (the built visual system), `.impeccable/surfaces/src-app-jsx.md` (direction contract). Project skills in `.claude/skills/` (impeccable for design, ponytail for smallest-change coding).
@@ -203,6 +203,22 @@ Marketing site for **iDokon** (shop POS software, Uzbekistan). React 19 + Vite 6
     "summary": "Owner confirmed the phone number +998 99 113 09 99.",
     "changes": [
       "The repo already uses it; the public idokon.uz links +998 99 118 09 99 and is the one that is wrong. Teardown note updated; no site code changed."
+    ]
+  },
+  {
+    "date": "2026-12-01",
+    "summary": "Whole-page restructure: the site is now a stack of rounded panels with a floating pill nav, a green hero panel, a bento for features, side tabs, a split film, a receipt-style hardware total and FAQ beside contact.",
+    "changes": [
+      "Owner feedback: the previous pass only nudged positions; this one rebuilds the structure of every section.",
+      "Frame: rounded panels on the sage ground with a small gap, tiles inside panels, one heading pattern (title left, lead right); floating pill navigation (links from 1280px, menu below).",
+      "Hero: a deep-green panel, centred statement, three claim pills, the till screenshot rising out of the panel's lower edge with the phone beside it. The proverb moved into the features bento.",
+      "Features: bento grid (till speed with the real till screen, setup with the verified 10 set huge, cashiers, reports, the proverb on the stage, shop formats). Sectors section merged into it; SectorSolutions.jsx deleted.",
+      "Software: vertical tab list beside the screen (horizontal on phones, arrow keys in both directions); four points as tiles.",
+      "Phone app: stage panel; film on the right, steps as a vertical list on the left; on phones the three steps share one grid cell so the film never moves.",
+      "Integrations: five separate logo cells with kind and description, terms as tiles, 'other systems' on the stage. Plans: Premium wider and on the stage. Hardware: category filters (new key equipment.all) and the total printed as a till receipt with a torn edge.",
+      "How it works and care merged into one 'start and support' panel (numbered steps, training, call centre with both numbers); HowItWorks.jsx deleted, the duplicate care.migration copy removed. FAQ sits beside contact; contact is on the stage.",
+      "Fonts: metric-matched 'Onest Fallback' (Arial/Roboto at 104.5%), so a late Cyrillic font no longer re-wraps the hero (CLS with the font forced 700 ms late: 0.22 before, 0.003 after).",
+      "Checks: build, i18n (223 keys), 8 API tests, 25 e2e passed (1 skipped offline; new hardware filter test); no overflow, clipped controls or layout shift in uz/ru/en at 360/375/1024/1440. Lighthouse mobile 94-97/100/100/100 (one 85 run under load), desktop 100/100/100/100."
     ]
   }
 ]

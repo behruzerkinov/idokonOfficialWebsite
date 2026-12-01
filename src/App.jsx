@@ -42,7 +42,7 @@ export default function App() {
   return (
     <>
       <Navbar lang={lang} setLang={setLang} t={t} isDark={isDark} toggleTheme={toggleTheme} onOpenDemo={openDemo} />
-      <main id="main">
+      <main id="main" className="panels pt-[var(--gap)]">
         <Hero t={t} onOpenDemo={openDemo} onOpenLightbox={openLightbox} />
         <Suspense fallback={<div className="min-h-[200vh]" />}>
           <BelowFold t={t} lang={lang} picked={picked} onTogglePick={togglePick} onClearPicked={clearPicked} onOpenSpecs={setSpecs} onContact={contactWith} onOpenLightbox={openLightbox} onOpenDemo={openDemo} prefill={prefill} />

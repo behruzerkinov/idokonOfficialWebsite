@@ -83,10 +83,6 @@ export const translations = {
     "care": {
       "title": "Biz sizning yoningizda bo‘lamiz",
       "lead": "Dastur sotib olish — boshlanishi xolos. Asosiy ish o‘rnatish, o‘rgatish va yordamdan keyin boshlanadi.",
-      "migration": {
-        "title": "Ma’lumotlarni ko‘chiramiz",
-        "desc": "1C yoki Excel’dagi tovarlaringizni o‘zimiz ko‘chiramiz."
-      },
       "training": {
         "title": "Har bir yangi kassirni o‘rgatamiz",
         "desc": "Kassir almashdimi? Bepul kurs havolasini yuboring yoki yordamga qo‘ng‘iroq qiling — yangi xodim tez o‘rganadi."
@@ -112,6 +108,7 @@ export const translations = {
         "drawers": "Kassa qutisi",
         "scales": "Tarozi"
       },
+      "all": "Hammasi",
       "pick": "Tanlash",
       "picked": "Tanlandi",
       "estimate": "Tanlangan qurilmalar",
@@ -424,10 +421,6 @@ export const translations = {
     "care": {
       "title": "Мы остаёмся рядом с вами",
       "lead": "Покупка программы — только начало. Главная работа начинается после: установка, обучение, помощь.",
-      "migration": {
-        "title": "Переносим данные",
-        "desc": "Товары из 1С или Excel мы переносим сами."
-      },
       "training": {
         "title": "Обучаем каждого нового кассира",
         "desc": "Сменился кассир? Отправьте ссылку на бесплатный курс или позвоните в поддержку — новый сотрудник быстро научится."
@@ -453,6 +446,7 @@ export const translations = {
         "drawers": "Денежный ящик",
         "scales": "Весы"
       },
+      "all": "Все",
       "pick": "Выбрать",
       "picked": "Выбрано",
       "estimate": "Выбранное оборудование",
@@ -765,10 +759,6 @@ export const translations = {
     "care": {
       "title": "We stay with you",
       "lead": "Buying software is only the start. The real work is setup, training and support.",
-      "migration": {
-        "title": "We move your data",
-        "desc": "We move your products from 1C or Excel ourselves."
-      },
       "training": {
         "title": "We train every new cashier",
         "desc": "New cashier? Send them the free course link or call support — they learn quickly."
@@ -794,6 +784,7 @@ export const translations = {
         "drawers": "Cash drawer",
         "scales": "Scale"
       },
+      "all": "All",
       "pick": "Select",
       "picked": "Selected",
       "estimate": "Selected devices",

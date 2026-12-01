@@ -77,7 +77,7 @@ Source of truth: `src/index.css`. Redesigned on 2026-12-01 from the site's meani
 
 Sage-tinted ground, white cards, near-black text, one green. Contrast (light / dark): text 16.4 / 16.6, secondary text 7.0 / 8.3, text on green 5.4 / 7.6.
 
-**The stage** (`--stage`, deep green, same in both themes) is used only for the sale film, the popular plan and the closing. `.stage-card` re-points the tokens, so components inside need no theme branches. The theme follows the device until the visitor uses the toggle.
+**The stage** (`--stage`, deep green, same in both themes) is the hero panel, the sale film, the proverb tile, the popular plan, the call-centre tile, the "other systems" tile, contact and the closing: the dark beats of the page. `.stage-card` re-points the tokens, so components inside need no theme branches. The theme follows the device until the visitor uses the toggle.
 
 ## Type
 
@@ -85,7 +85,21 @@ Onest only, self-hosted, variable 400 to 900. The display (850) and headlines (8
 
 ## Shape and layout
 
-24px cards without borders or shadows, pill buttons, 12px screenshots. Layout changes by section: headline over product (hero), one-idea rows (features), large lines (business types), cell grid with a side total (hardware), pinned film (phone app), three plans with Premium on the stage, centred closing.
+**The page is a stack of rounded panels** (`.panels`, `.panel`, radius `--panel-r` up to 44px) on the sage ground with a small gap (`--gap`), under a floating pill navigation. Inside a panel, content sits on **tiles** (`.tile`, the ground colour one step back, radius `--tile-r`). Every panel opens with `.panel-head`: the title on the left, the lead foot-aligned on the right (stacked on phones).
+
+Order and layout (rebuilt 2026-12-01):
+
+1. Hero: a stage panel, centred statement, actions, three claim pills, then the till screenshot rising out of the panel's lower edge with the phone beside it.
+2. Partners: a caption cell and one cell per company.
+3. Features: a bento (till speed as the big tile with the till screen bleeding off its corner; setup with its verified minute count set huge; cashiers; reports; the proverb on the stage; shop formats across the foot).
+4. Software: the four screens behind a vertical tab list (horizontal on phones), four points as tiles under it.
+5. Phone app: a stage panel; the pinned film on the right with the steps as a vertical list on the left (one step at a time on phones).
+6. Integrations: five logo cells (logo, kind, what it does), the three terms of moving over and the "other systems" tile.
+7. Plans: period tabs, Start and Standart on tiles, Premium wider and on the stage.
+8. Hardware: category filters, a cell grid, and the total printed as a till receipt (picked lines, dashed rules, torn foot) in a sticky side column.
+9. Start and support: the three real steps as numbered tiles, then training and the call centre (stage) side by side.
+10. Course: pitch beside the course screens on a tile.
+11. FAQ beside contact (contact on the stage), then the closing panel and a plain footer.
 
 ## Motion
 
@@ -95,5 +109,5 @@ Scroll-driven film, digit roll, tab cross-fade, closing-word reveal (CSS view ti
 
 - Do show real screens, real hardware and real prices only.
 - Do keep green for actions, the headline's key phrase and status.
-- Don't add a second typeface, eyebrow labels, card shadows or a fourth use of the stage.
+- Don't add a second typeface, eyebrow labels or card shadows. Keep the stage for the dark beats listed above.
 - Don't put text inside the film; captions are HTML so all three languages share one video.

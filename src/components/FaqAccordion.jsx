@@ -3,23 +3,21 @@ import { SITE, formatPhone } from '../data/site';
 
 /** Native exclusive accordion (<details name>); questions the page can't answer go to the call centre. */
 export const FaqAccordion = ({ t }) => (
-  <section id="faq" className="section">
-    <div className="wrap grid gap-10 lg:grid-cols-[minmax(0,5fr)_minmax(0,7fr)] lg:gap-16">
-      <header className="head lg:sticky lg:top-24 lg:self-start">
-        <h2 className="t-h2">{t.faq.title}</h2>
-        <p className="t-lead">{t.faq.lead}</p>
-        <a href={`tel:${SITE.phones[0]}`} className="btn-secondary mt-7 whitespace-normal">
-          <Phone size={16} strokeWidth={1.5} aria-hidden="true" />{t.faq.ask} <span className="num fg-2 whitespace-nowrap">{formatPhone(SITE.phones[0])}</span>
-        </a>
-      </header>
-      <div className="faq border-b" style={{ borderColor: 'var(--line)' }}>
+  <section id="faq" className="panel">
+    <div className="wrap">
+      <h2 className="t-h2">{t.faq.title}</h2>
+      <p className="t-lead mt-4 max-w-[52ch]">{t.faq.lead}</p>
+      <a href={`tel:${SITE.phones[0]}`} className="btn-secondary mt-7 whitespace-normal">
+        <Phone size={16} strokeWidth={1.5} aria-hidden="true" />{t.faq.ask} <span className="num fg-2 whitespace-nowrap">{formatPhone(SITE.phones[0])}</span>
+      </a>
+      <div className="faq mt-10 space-y-2">
         {t.faq.items.map((it, n) => (
-          <details key={it.q} name="faq" open={n === 0} className="rule">
-            <summary className="flex min-h-[64px] items-center justify-between gap-6 py-5 text-[17px] font-medium leading-snug">
+          <details key={it.q} name="faq" open={n === 0} className="tile !overflow-visible">
+            <summary className="flex min-h-[64px] items-center justify-between gap-6 px-5 py-4 text-[17px] font-semibold leading-snug sm:px-6">
               {it.q}
-              <Plus size={18} strokeWidth={1.5} className="shrink-0 fg-3" />
+              <Plus size={20} strokeWidth={1.75} className="shrink-0 fg-3" />
             </summary>
-            <p className="fg-2 max-w-[60ch] pb-6 pr-8">{it.a}</p>
+            <p className="fg-2 max-w-[62ch] px-5 pb-6 pr-10 sm:px-6">{it.a}</p>
           </details>
         ))}
       </div>

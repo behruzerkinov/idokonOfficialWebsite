@@ -35,7 +35,7 @@ const SaleFilm = ({ os, alt, onStep }) => {
     const update = () => {
       frame = 0;
       const r = track.getBoundingClientRect();
-      const p = Math.min(1, Math.max(0, (60 - r.top) / Math.max(1, r.height - innerHeight + 60)));
+      const p = Math.min(1, Math.max(0, (76 - r.top) / Math.max(1, r.height - innerHeight + 76)));
       onStep(stepAt(p));
       target = p * Math.max(0, (el.duration || 0) - 0.05);
       seek();
@@ -74,24 +74,19 @@ export const MobileAppSection = ({ t }) => {
   const label = PLATFORMS.find(([id]) => id === os)[1];
 
   return (
-    <section id="mobile-app" className="film" aria-labelledby="mobile-app-title">
-      <div className="wrap pt-[clamp(4.5rem,9vw,8rem)]">
-        <div className="flex flex-col gap-8 lg:flex-row lg:items-end lg:justify-between">
-          <header className="head">
-            <h2 id="mobile-app-title" className="t-h2">{m.title}</h2>
-            <p className="t-lead mt-4">{m.lead}</p>
+    <section id="mobile-app" className="panel film stage-card !py-0" aria-labelledby="mobile-app-title">
+      <div className="wrap pt-[clamp(3.5rem,7vw,6.5rem)]">
+        <header className="panel-head">
+          <h2 id="mobile-app-title" className="t-h2">{m.title}</h2>
+          <div>
+            <p className="t-lead">{m.lead}</p>
             {stores.length > 0 && (
               <div className="mt-6 flex flex-wrap gap-3">
                 {stores.map(([url, name]) => <a key={name} href={url} target="_blank" rel="noopener noreferrer" className="btn-secondary">{name}</a>)}
               </div>
             )}
-          </header>
-          <div role="group" aria-label={m.platform} className="segmented self-start lg:self-auto">
-            {PLATFORMS.map(([id, name]) => (
-              <button key={id} type="button" aria-pressed={os === id} onClick={() => setOs(id)} className="seg min-w-[88px]">{name}</button>
-            ))}
           </div>
-        </div>
+        </header>
       </div>
 
       <div className="film-track">
@@ -99,28 +94,35 @@ export const MobileAppSection = ({ t }) => {
           <div className="film-frame">
             <SaleFilm os={os} alt={`${label}: ${m.stepsLabel}. ${STEPS.map((s) => m.steps[s].title).join(', ')}`} onStep={setStep} />
           </div>
-          <p className="text-[14px] fg-2">{m.stepsLabel}</p>
-          <ol className="grid gap-x-8 gap-y-4 md:grid-cols-3">
-            {STEPS.map((s, n) => (
-              <li key={s} className="film-step md:min-h-[104px]" aria-current={step === n ? 'step' : undefined}>
-                <h3 className="text-[18px] font-bold">{m.steps[s].title}</h3>
-                <p className="mt-1 text-[14px] leading-normal fg-2">{m.steps[s].desc}</p>
-              </li>
-            ))}
-          </ol>
+          <div>
+            <div role="group" aria-label={m.platform} className="segmented">
+              {PLATFORMS.map(([id, name]) => (
+                <button key={id} type="button" aria-pressed={os === id} onClick={() => setOs(id)} className="seg min-w-[88px]">{name}</button>
+              ))}
+            </div>
+            <p className="mt-6 text-[14px] fg-2">{m.stepsLabel}</p>
+            <ol className="film-steps mt-3">
+              {STEPS.map((s, n) => (
+                <li key={s} className="film-step" aria-current={step === n ? 'step' : undefined}>
+                  <h3 className="text-[clamp(1.25rem,1.1rem+0.8vw,1.75rem)] font-extrabold tracking-[-0.02em]">{n + 1}. {m.steps[s].title}</h3>
+                  <p className="mt-1 text-[15px] leading-normal fg-2">{m.steps[s].desc}</p>
+                </li>
+              ))}
+            </ol>
+          </div>
         </div>
       </div>
 
-      <div className="wrap pb-[clamp(4.5rem,9vw,8rem)]">
-        <ul className="grid gap-x-8 gap-y-6 md:grid-cols-3">
+      <div className="wrap pb-[clamp(3.5rem,7vw,6.5rem)]">
+        <ul className="grid gap-3 md:grid-cols-3">
           {[1, 2, 3].map((n) => (
-            <li key={n} className="pt-5" style={{ borderTop: '1px solid var(--stage-line)' }}>
-              <h3 className="font-semibold">{m[`f${n}_title`]}</h3>
-              <p className="mt-1 text-[15px] fg-2">{m[`f${n}_desc`]}</p>
+            <li key={n} className="tile p-6">
+              <h3 className="font-bold">{m[`f${n}_title`]}</h3>
+              <p className="mt-1.5 text-[15px] fg-2">{m[`f${n}_desc`]}</p>
             </li>
           ))}
         </ul>
-        <p className="mt-8 text-[14px] fg-2">{m.compatible}</p>
+        <p className="mt-6 text-[14px] fg-2">{m.compatible}</p>
       </div>
     </section>
   );

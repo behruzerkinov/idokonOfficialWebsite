@@ -17,6 +17,9 @@
   unicode-range: U+0100-02BA, U+02BD-02C5, U+02C7-02CC, U+02CE-02D7, U+02DD-02FF, U+1D00-1DBF, U+1E00-1E9F, U+1EF2-1EFF, U+2020, U+20A0-20AB, U+20AD-20C4, U+2113, U+2C60-2C7F, U+A720-A7FF; }
 @font-face { font-family: 'Onest'; font-weight: 400 900; font-display: swap; src: url('/fonts/onest-cyrillic.woff2') format('woff2');
   unicode-range: U+0301, U+0400-045F, U+0490-0491, U+04B0-04B1, U+2116; }
+/* Metric-matched fallback: Onest is ~4.5% wider than Arial (measured over Uzbek Latin and Russian text), so text set in the
+   fallback wraps like Onest and a late font (Cyrillic is "swap") does not move the layout. */
+@font-face { font-family: 'Onest Fallback'; src: local('Arial'), local('ArialMT'), local('Roboto'); size-adjust: 104.5%; ascent-override: 92.8%; descent-override: 29.2%; line-gap-override: 0%; }
 @layer base {
   :root {
     color-scheme: light;
@@ -39,12 +42,15 @@
     --stage-accent: #4fd989;
     --stage-line: rgb(238 246 238 / 0.16);
     --shadow-float: 0 12px 32px -12px light-dark(rgb(0 0 0 / 0.18), rgb(0 0 0 / 0.6));
+    --gap: clamp(6px, 1vw, 14px);
+    --panel-r: clamp(24px, 3.2vw, 44px);
+    --tile-r: clamp(18px, 2vw, 24px);
     --ease: cubic-bezier(0.22, 1, 0.36, 1);
-    --font: 'Onest', -apple-system, BlinkMacSystemFont, 'Segoe UI', Roboto, Arial, sans-serif;
+    --font: 'Onest', 'Onest Fallback', -apple-system, BlinkMacSystemFont, 'Segoe UI', Roboto, Arial, sans-serif;
   }
   :root.dark { color-scheme: dark; }
 
-  html { scroll-behavior: smooth; scroll-padding-top: 64px; -webkit-text-size-adjust: 100%; }
+  html { scroll-behavior: smooth; scroll-padding-top: 84px; -webkit-text-size-adjust: 100%; }
   html, body { overflow-x: clip; }
   body {
     background: var(--bg); color: var(--fg); font-family: var(--font);
@@ -63,37 +69,45 @@
 
 @layer components {
   .wrap { @apply mx-auto w-full px-5 sm:px-8; max-width: 1200px; }
-  .section { padding-block: clamp(4.5rem, 9vw, 8rem); }
   .rule { border-top: 1px solid var(--line); }
 
+  /* ---------- The page is a stack of rounded panels on the sage ground, a small gap between them ---------- */
+  .panels { display: flex; flex-direction: column; gap: var(--gap); padding-inline: var(--gap); }
+  .panel { position: relative; border-radius: var(--panel-r); background: var(--card); padding-block: clamp(3.5rem, 7vw, 6.5rem); }
+  /* A tile sits inside a panel: the ground colour, one step back */
+  .tile { position: relative; border-radius: var(--tile-r); background: var(--bg); overflow: hidden; }
+  .stage-card .tile { background: rgb(255 255 255 / 0.06); }
+  /* Panel heading: the title on the left, the lead under it on phones and beside it (foot-aligned) on wide screens */
+  .panel-head { display: grid; gap: 16px 56px; }
+  @media (min-width: 900px) { .panel-head { grid-template-columns: minmax(0, 7fr) minmax(0, 5fr); align-items: end; } }
+  .panel-head .t-lead { max-width: 46ch; }
+
   /* Type: Onest only. The display is the page's voice: 850, tight, large. */
-  .t-display { font-size: clamp(2.625rem, 1.1rem + 6.4vw, 6.25rem); font-weight: 850; line-height: 0.98; letter-spacing: -0.038em; }
-  .t-h2 { font-size: clamp(2rem, 1.2rem + 2.8vw, 3.5rem); font-weight: 800; line-height: 1.04; letter-spacing: -0.03em; }
+  .t-display { font-size: clamp(2.5rem, 1rem + 6.6vw, 6.5rem); font-weight: 850; line-height: 0.96; letter-spacing: -0.04em; }
+  .t-h2 { font-size: clamp(2rem, 1.15rem + 3vw, 3.75rem); font-weight: 800; line-height: 1.02; letter-spacing: -0.032em; }
   .t-h3 { font-size: clamp(1.25rem, 1.1rem + 0.6vw, 1.625rem); font-weight: 700; line-height: 1.2; letter-spacing: -0.015em; }
+  .t-big { font-size: clamp(1.5rem, 1.15rem + 1.3vw, 2.25rem); font-weight: 800; line-height: 1.08; letter-spacing: -0.025em; }
   .t-lead { font-size: clamp(1.0625rem, 1rem + 0.35vw, 1.25rem); line-height: 1.55; color: var(--fg-2); }
   .t-small { font-size: 14px; line-height: 1.5; color: var(--fg-3); }
   .fg-2 { color: var(--fg-2); }
   .fg-3 { color: var(--fg-3); }
-  /* Money and phone numbers: marker class, same family as the text around it */
-  .num { letter-spacing: -0.005em; }
+  .num { letter-spacing: -0.005em; font-variant-numeric: tabular-nums; }
 
-  .head { @apply max-w-[760px]; }
-  .head .t-lead { @apply mt-4; }
+  .card { background: var(--card); border-radius: var(--tile-r); }
 
-  .card { background: var(--card); border-radius: 24px; }
-
-  /* Buttons: 44 tall (36 in the nav). Primary = green, 8px corners; secondary = hairline pill */
+  /* Buttons: pills, 48 tall (36 small) */
   .btn {
-    @apply inline-flex select-none items-center justify-center gap-2 whitespace-nowrap text-[14px] font-semibold;
+    @apply inline-flex select-none items-center justify-center gap-2 whitespace-nowrap text-[15px] font-semibold;
     min-height: 48px; padding: 12px 24px; border-radius: 999px;
     transition: background-color 150ms var(--ease), color 150ms var(--ease), box-shadow 150ms var(--ease), transform 150ms var(--ease), translate 150ms var(--ease);
   }
   .btn:active { transform: scale(0.98); }
   .btn:disabled { cursor: wait; opacity: 0.6; }
   .btn-primary { @apply btn; background: var(--accent); color: var(--accent-ink); }
-  .btn-secondary { @apply btn font-medium; background: var(--card); color: var(--fg); border-radius: 999px; box-shadow: inset 0 0 0 1px var(--line); }
-  .btn-sm { min-height: 36px; padding: 6px 16px; }
+  .btn-secondary { @apply btn font-medium; background: transparent; color: var(--fg); box-shadow: inset 0 0 0 1px var(--line); }
+  .btn-sm { min-height: 38px; padding: 6px 16px; font-size: 14px; }
   .chip { display: inline-flex; align-items: center; min-height: 22px; padding: 1px 10px; border-radius: 999px; font-size: 12px; font-weight: 600; line-height: 1.4; background: var(--accent); color: var(--accent-ink); }
+  .pill { display: inline-flex; min-height: 32px; align-items: center; gap: 8px; padding: 4px 14px; border-radius: 999px; font-size: 14px; font-weight: 500; box-shadow: inset 0 0 0 1px var(--line); }
   .link { @apply inline-flex items-center gap-1 font-medium; color: var(--accent); }
   @media (hover: hover) {
     .btn-primary:not(:disabled):hover { background: var(--accent-hover); translate: 0 -2px; box-shadow: 0 8px 18px -8px var(--accent); }
@@ -102,66 +116,116 @@
     .link:hover { text-decoration: underline; text-underline-offset: 3px; }
     .icon-btn:hover { color: var(--fg); background: var(--raised); }
   }
-  .icon-btn { @apply inline-flex h-10 w-10 items-center justify-center; border-radius: 8px; color: var(--fg-2); transition: color 150ms var(--ease), background-color 150ms var(--ease); }
+  .icon-btn { @apply inline-flex h-10 w-10 items-center justify-center; border-radius: 999px; color: var(--fg-2); transition: color 150ms var(--ease), background-color 150ms var(--ease); }
 
-  /* Underline tabs: periods, platforms, software screens */
+  /* Underline tabs: periods, platforms */
   .segmented { @apply inline-flex gap-6; box-shadow: inset 0 -1px 0 var(--line); }
   .seg { @apply min-h-[44px] shrink-0 whitespace-nowrap px-0.5 text-[14px] font-medium; color: var(--fg-2); transition: color 150ms var(--ease); }
   .seg[aria-pressed='true'], .seg[aria-selected='true'] { color: var(--fg); box-shadow: inset 0 -2px 0 var(--fg); }
   .seg:focus-visible { outline-offset: -2px; }
   @media (hover: hover) { .seg:hover { color: var(--fg); } }
 
+  /* Filter chips (hardware categories) */
+  .filter { @apply min-h-[40px] whitespace-nowrap rounded-full px-4 text-[14px] font-medium; color: var(--fg-2); box-shadow: inset 0 0 0 1px var(--line); transition: color 150ms var(--ease), background-color 150ms var(--ease); }
+  .filter[aria-pressed='true'] { background: var(--fg); color: var(--card); box-shadow: none; }
+  @media (hover: hover) { .filter:not([aria-pressed='true']):hover { color: var(--fg); box-shadow: inset 0 0 0 1px var(--fg); } }
+
   .field {
     @apply min-h-[48px] w-full px-3.5 py-2.5 text-[16px] placeholder:text-[var(--fg-2)];
-    border-radius: 8px; background: var(--card); color: var(--fg); box-shadow: inset 0 0 0 1px var(--control);
+    border-radius: 12px; background: var(--card); color: var(--fg); box-shadow: inset 0 0 0 1px var(--control);
   }
   .field:focus { @apply outline-none; box-shadow: inset 0 0 0 2px var(--fg); }
 
-  /* ---------- Cell grid (the calendar pattern): shared hairlines, a picked cell gets a dark outline ---------- */
+  /* Hardware cells: a picked cell gets a dark outline */
   .cells { display: grid; grid-template-columns: repeat(2, minmax(0, 1fr)); gap: 10px; }
   @media (min-width: 640px) { .cells { grid-template-columns: repeat(3, minmax(0, 1fr)); } }
-  .cell { position: relative; display: flex; flex-direction: column; border-radius: 24px; background: var(--card); }
+  .cell { position: relative; display: flex; flex-direction: column; border-radius: var(--tile-r); background: var(--bg); }
   .cell[data-on]::after { content: ''; position: absolute; inset: 0; z-index: 1; border: 2px solid var(--fg); border-radius: inherit; pointer-events: none; }
 
-  /* A desktop screenshot: the app is white, so it sits on white with a hairline and one soft fall */
+  /* A desktop screenshot: the app is white, so it sits on white with a hairline */
   .shot { display: block; overflow: hidden; background: #fff; border-radius: 12px; box-shadow: 0 0 0 1px var(--line); }
 }
+
 
 /* Lazy images fade in once decoded instead of popping in. The LCP image skips this. */
 .img-fade { opacity: 0; transition: opacity 400ms var(--ease); }
 .img-fade[data-loaded] { opacity: 1; }
 
-/* ---------- Hero stage (Stageshow "device pair"): the till on the desktop, the same sale's payment on a phone
-   straddling its right edge, a third outside. Positions are in container units so the composition holds at any width;
-   below 640px it switches to a compact design with a bigger phone. ---------- */
-.stage { position: relative; container-type: inline-size; aspect-ratio: 100 / 45; }
-.stage-desk { position: absolute; left: 5cqw; top: 0; width: 82cqw; }
-.stage-phone { position: absolute; left: 74cqw; top: 6cqw; width: 20cqw; filter: drop-shadow(0 10px 16px rgb(0 0 0 / 0.22)); }
-@media (max-width: 639px) {
-  .stage { aspect-ratio: 100 / 66; }
-  .stage-desk { left: 0; width: 88cqw; }
-  .stage-phone { left: 66cqw; top: 6cqw; width: 31cqw; }
+/* ---------- Floating pill navigation ---------- */
+.site-header {
+  position: fixed; z-index: 50; top: 10px; left: 50%; translate: -50% 0; width: min(1180px, calc(100% - 2 * var(--gap) - 8px)); height: 60px;
+  border-radius: 999px; background: color-mix(in oklab, var(--card) 88%, transparent); backdrop-filter: blur(16px) saturate(1.4);
+  box-shadow: inset 0 0 0 1px var(--line), 0 10px 30px -18px rgb(0 0 0 / 0.35);
 }
-
-/* ---------- Hero motto card: the proverb in the hero's empty right side on wide screens, its foot level with
-   the actions; in the flow under the actions on narrower screens. ---------- */
-.motto { position: relative; max-width: 360px; margin-top: 32px; padding: 22px 24px; border-radius: 24px; background: var(--card); }
-.motto-quote { font-size: clamp(1.125rem, 1.05rem + 0.35vw, 1.3125rem); font-weight: 600; line-height: 1.3; letter-spacing: -0.01em; }
-@media (min-width: 1280px) {
-  .motto { position: absolute; right: 0; bottom: 0; margin: 0; max-width: 320px; }
-}
-
-/* Phone gallery */
-.phone-img { filter: drop-shadow(0 16px 24px rgb(0 0 0 / 0.22)); }
-
-/* ---------- Navigation: a plain top bar with underline tabs ---------- */
-.site-header { position: fixed; inset: 0 0 auto; z-index: 50; height: 60px; background: var(--bg); box-shadow: 0 1px 0 var(--line); }
-.nav-link { display: flex; align-items: center; height: 60px; margin-inline: 2px; padding-inline: 8px; font-size: 14px; font-weight: 500; color: var(--fg-2); white-space: nowrap; transition: color 150ms var(--ease); }
+@media (prefers-reduced-transparency: reduce) { .site-header { background: var(--card); backdrop-filter: none; } }
+.nav-link { position: relative; display: flex; align-items: center; height: 40px; padding-inline: 14px; border-radius: 999px; font-size: 14px; font-weight: 500; color: var(--fg-2); white-space: nowrap; transition: color 150ms var(--ease), background-color 150ms var(--ease); }
 .nav-link:hover { color: var(--fg); }
-.nav-link[aria-current='true'] { color: var(--fg); box-shadow: inset 0 -2px 0 var(--fg); }
-.nav-link:focus-visible { outline-offset: -4px; }
-.menu-link { @apply flex min-h-[56px] items-center text-[18px] font-medium; color: var(--fg-2); box-shadow: inset 0 -1px 0 var(--line); }
-.menu-link[aria-current='true'] { color: var(--fg); box-shadow: inset 0 -2px 0 var(--fg); }
+.nav-link[aria-current='true'] { color: var(--fg); background: var(--raised); }
+.menu-link { @apply flex min-h-[60px] items-center justify-between text-[22px] font-bold; letter-spacing: -0.02em; box-shadow: inset 0 -1px 0 var(--line); }
+.menu-link[aria-current='true'] { color: var(--accent); }
+
+/* ---------- Hero: a deep-green panel; the product rises out of its lower edge ---------- */
+.hero { padding-top: clamp(7.5rem, 12vw, 10rem); padding-bottom: 0; overflow: clip; }
+.hero h1 em { font-style: normal; color: var(--accent); }
+.hero-stage { position: relative; container-type: inline-size; margin-top: clamp(3rem, 6vw, 4.5rem); aspect-ratio: 100 / 40; }
+.hero-desk { position: absolute; left: 50%; translate: -50% 0; top: 0; width: 84cqw; border-radius: 14px 14px 0 0; box-shadow: 0 0 0 1px rgb(255 255 255 / 0.12), 0 -20px 60px -20px rgb(0 0 0 / 0.5); }
+.hero-phone { position: absolute; right: 2cqw; top: 9cqw; width: 18cqw; filter: drop-shadow(0 18px 28px rgb(0 0 0 / 0.45)); }
+@media (max-width: 639px) {
+  .hero-stage { aspect-ratio: 100 / 64; }
+  .hero-desk { left: 0; translate: none; width: 96cqw; }
+  .hero-phone { right: -3cqw; top: 12cqw; width: 36cqw; }
+}
+
+/* ---------- Partners: each company in its own cell ---------- */
+.partners { display: grid; gap: var(--gap); grid-template-columns: repeat(2, minmax(0, 1fr)); }
+.partners > * { display: flex; min-height: 96px; align-items: center; justify-content: center; border-radius: var(--tile-r); background: var(--card); padding: 16px; }
+.partners > .partners-title { grid-column: 1 / -1; min-height: 64px; justify-content: flex-start; padding-inline: 24px; }
+@media (min-width: 640px) { .partners { grid-template-columns: repeat(5, minmax(0, 1fr)); } }
+@media (min-width: 1100px) { .partners { grid-template-columns: 1.4fr repeat(5, minmax(0, 1fr)); } .partners > .partners-title { grid-column: auto; min-height: 112px; } }
+
+/* ---------- Bento: features as tiles of different sizes ---------- */
+.bento { display: grid; gap: 12px; grid-template-columns: minmax(0, 1fr); }
+.bento > * { padding: clamp(22px, 2.6vw, 32px); }
+@media (min-width: 720px) { .bento { grid-template-columns: repeat(2, minmax(0, 1fr)); } .b-wide, .b-full { grid-column: 1 / -1; } }
+@media (min-width: 1024px) {
+  .bento { grid-template-columns: repeat(6, minmax(0, 1fr)); }
+  .b-wide { grid-column: span 4; grid-row: span 2; }
+  .b-third { grid-column: span 2; }
+  .b-half { grid-column: span 3; }
+  .b-full { grid-column: 1 / -1; }
+}
+.b-img { margin: 28px calc(-1 * clamp(22px, 2.6vw, 32px)) calc(-1 * clamp(22px, 2.6vw, 32px)) clamp(22px, 2.6vw, 32px); border-radius: 12px 0 0 0; }
+.big-num { font-size: clamp(5rem, 3rem + 7vw, 9rem); font-weight: 900; line-height: 0.85; letter-spacing: -0.06em; color: var(--accent); }
+
+/* ---------- Product tour: tabs as a vertical list beside the screen ---------- */
+.tour { display: grid; gap: 24px; }
+@media (min-width: 1024px) { .tour { grid-template-columns: 280px minmax(0, 1fr); gap: 40px; align-items: start; } }
+.tour-tabs { display: flex; gap: 8px; overflow-x: auto; scrollbar-width: none; }
+.tour-tabs::-webkit-scrollbar { display: none; }
+@media (min-width: 1024px) { .tour-tabs { flex-direction: column; overflow: visible; } }
+.tour-tab { display: flex; min-height: 48px; flex-shrink: 0; align-items: center; justify-content: space-between; gap: 12px; padding: 10px 18px; border-radius: 16px; font-weight: 600; text-align: left; color: var(--fg-2); box-shadow: inset 0 0 0 1px var(--line); transition: color 150ms var(--ease), background-color 150ms var(--ease); }
+@media (min-width: 1024px) { .tour-tab { min-height: 64px; font-size: 18px; } }
+.tour-tab[aria-selected='true'] { background: var(--fg); color: var(--card); box-shadow: none; }
+.tour-tab:focus-visible { outline-offset: 2px; }
+@media (hover: hover) { .tour-tab:not([aria-selected='true']):hover { color: var(--fg); box-shadow: inset 0 0 0 1px var(--fg); } }
+.tour-tab .arrow { opacity: 0; transition: opacity 150ms var(--ease); }
+.tour-tab[aria-selected='true'] .arrow { opacity: 1; }
+
+/* ---------- Hardware: the running total is printed as a till receipt ---------- */
+.receipt { position: relative; padding: 24px 22px 36px; background: var(--bg); border-radius: var(--tile-r) var(--tile-r) 0 0;
+  /* torn paper edge at the foot: a row of 16px teeth */
+  mask: linear-gradient(#000 0 0) top / 100% calc(100% - 8px) no-repeat, conic-gradient(from -45deg at 50% 100%, #000 90deg, #0000 0) bottom / 16px 8px repeat-x; }
+.receipt-row { display: flex; justify-content: space-between; gap: 12px; padding-block: 6px; font-size: 14px; }
+.receipt-rule { border-top: 1px dashed var(--control); }
+
+/* ---------- Steps: three real steps, set as numbered tiles ---------- */
+.step-num { display: inline-flex; width: 44px; height: 44px; align-items: center; justify-content: center; border-radius: 999px; background: var(--fg); color: var(--card); font-weight: 800; }
+
+/* ---------- Integrations: logos in cells ---------- */
+.logo-cells { display: grid; gap: 12px; grid-template-columns: repeat(2, minmax(0, 1fr)); }
+.logo-cells > li:last-child:nth-child(odd) { grid-column: 1 / -1; }
+@media (min-width: 900px) { .logo-cells { grid-template-columns: repeat(5, minmax(0, 1fr)); } .logo-cells > li:last-child:nth-child(odd) { grid-column: auto; } }
+
 
 /* ---------- Native dialogs: full-screen menu + modal. Fade with @starting-style; the top layer handles focus and Esc. ---------- */
 dialog.menu, dialog.modal { padding: 0; border: 0; background: var(--bg); transition: opacity 200ms var(--ease), translate 200ms var(--ease), display 200ms allow-discrete, overlay 200ms allow-discrete; }
@@ -210,39 +274,33 @@ body:has(dialog[open]) .sticky-bar { display: none; }
   .sticky-bar { animation: none; }
 }
 
-/* ---------- One sale, scroll-scrubbed (oil-motion, frame-scrub): a tall track with a pinned stage ---------- */
-.film { background: var(--stage); color: var(--on-stage); }
-.film .t-lead, .film .fg-2 { color: var(--on-stage-2); }
-.film :focus-visible, .stage-card :focus-visible, .closing :focus-visible { outline-color: var(--on-stage); }
+/* ---------- One sale, scroll-scrubbed (oil-motion, frame-scrub): a tall track with a pinned stage.
+   Wide screens: the steps on the left, the film on the right. ---------- */
 .film .segmented { box-shadow: inset 0 -1px 0 var(--stage-line); }
 .film .seg { color: var(--on-stage-2); }
 .film .seg[aria-pressed='true'] { color: var(--on-stage); box-shadow: inset 0 -2px 0 var(--stage-accent); }
 .film-track { height: 320vh; }
-.film-pin { position: sticky; top: 60px; height: calc(100vh - 60px); height: calc(100svh - 60px); display: flex; flex-direction: column; justify-content: center; gap: 16px; }
-.film-frame { width: 100%; max-width: min(960px, calc((100svh - 60px - 220px) * 4 / 3)); margin-inline: auto; aspect-ratio: 4 / 3; }
+.film-pin { position: sticky; top: 76px; height: calc(100vh - 76px); height: calc(100svh - 76px); display: grid; align-content: center; gap: 16px; }
+@media (min-width: 1024px) { .film-pin { grid-template-columns: minmax(0, 4fr) minmax(0, 7fr); align-items: center; gap: 48px; } .film-pin .film-frame { order: 2; } }
+.film-frame { width: 100%; max-width: min(100%, calc((100svh - 76px - 200px) * 4 / 3)); margin-inline: auto; aspect-ratio: 4 / 3; }
+@media (min-width: 1024px) { .film-frame { max-width: min(100%, calc((100svh - 140px) * 4 / 3)); } }
 .film-frame > * { display: block; width: 100%; height: 100%; object-fit: contain; }
-/* The picture's edges dissolve into the stage, so a decoder's slightly different green never shows as a box */
 .film-frame > video { mask-image: linear-gradient(90deg, transparent, #000 8%, #000 92%, transparent), linear-gradient(#000 92%, transparent); mask-composite: intersect; }
 .film-frame > img { mask-image: linear-gradient(90deg, transparent, #000 5%, #000 95%, transparent), linear-gradient(transparent, #000 6%, #000 94%, transparent); mask-composite: intersect; }
-.film-step { padding-top: 14px; box-shadow: inset 0 2px 0 var(--stage-line); transition: box-shadow 200ms var(--ease), opacity 200ms var(--ease); }
-.film-step[aria-current='step'] { box-shadow: inset 0 2px 0 var(--stage-accent); }
-@media (max-width: 767px) { .film-step:not([aria-current='step']) { display: none; } }
-/* Without motion there is nothing to scrub: the poster shows all three steps at once */
+.film-step { padding: 16px 0 16px 20px; box-shadow: inset 2px 0 0 var(--stage-line); transition: box-shadow 200ms var(--ease), opacity 200ms var(--ease); opacity: 0.75; }
+.film-step[aria-current='step'] { box-shadow: inset 3px 0 0 var(--stage-accent); opacity: 1; }
+/* Phones: one step at a time, all three stacked in one cell so the block keeps the tallest step's height and the film never moves */
+@media (max-width: 1023px) { .film-steps { display: grid; } .film-step { grid-area: 1 / 1; } .film-step:not([aria-current='step']) { visibility: hidden; } }
 @media (prefers-reduced-motion: reduce) {
   .film-track { height: auto; }
-  .film-pin { position: static; height: auto; padding-bottom: 48px; }
-  .film-step { box-shadow: inset 0 2px 0 var(--stage-accent); }
-  @media (max-width: 767px) { .film-step:not([aria-current='step']) { display: block; } }
+  .film-pin { position: static; height: auto; padding-block: 24px 48px; }
+  .film-step { opacity: 1; box-shadow: inset 3px 0 0 var(--stage-accent); }
+  @media (max-width: 1023px) { .film-steps { display: block; } .film-step:not([aria-current='step']) { visibility: visible; } }
 }
 
-/* ---------- Features (hallmark): one idea per row, set big ---------- */
-.feature { display: grid; gap: 12px; padding-block: clamp(2rem, 4vw, 3rem); border-top: 1px solid var(--line); }
-@media (min-width: 900px) { .feature { grid-template-columns: minmax(0, 1fr) minmax(0, 1fr); column-gap: 48px; align-items: start; } }
-.tag { display: inline-flex; min-height: 30px; align-items: center; padding: 2px 14px; border-radius: 999px; background: var(--card); font-size: 14px; font-weight: 500; }
-.sector { padding-block: 20px; border-top: 1px solid var(--line); }
-
-/* ---------- The popular plan and the closing stand on the stage ---------- */
-.stage-card { --fg: var(--on-stage); --fg-2: var(--on-stage-2); --fg-3: var(--on-stage-2); --line: var(--stage-line); --accent: var(--stage-accent); --accent-hover: #6ee3a0; --accent-ink: #06200f; background: var(--stage); color: var(--on-stage); }
+/* ---------- Dark panels: the hero, the film, the popular plan and the closing ---------- */
+.stage-card { --fg: var(--on-stage); --fg-2: var(--on-stage-2); --fg-3: var(--on-stage-2); --line: var(--stage-line); --raised: rgb(255 255 255 / 0.08); --card: var(--stage); --accent: var(--stage-accent); --accent-hover: #6ee3a0; --accent-ink: #06200f; --control: rgb(238 246 238 / 0.4); background: var(--stage); color: var(--on-stage); }
+.stage-card :focus-visible { outline-color: var(--on-stage); }
 .closing { padding-block: clamp(6rem, 14vw, 11rem); }
 
 /* ---------- Closing words light up as they scroll in: React Bits "ScrollReveal", rebuilt on a CSS view timeline.
@@ -255,3 +313,4 @@ body:has(dialog[open]) .sticky-bar { display: none; }
     @keyframes word-in { from { opacity: 0.62; translate: 0 0.18em; } to { opacity: 1; translate: 0 0; } }
   }
 }
+

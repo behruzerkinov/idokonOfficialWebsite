@@ -1,7 +1,7 @@
 import { test, expect } from '@playwright/test';
 import { SITE } from '../src/data/site.js';
 
-const SECTION_LINKS = ['features', 'equipment', 'integrations', 'pricing', 'course', 'contact'];
+const SECTION_LINKS = ['features', 'integrations', 'pricing', 'equipment', 'course', 'contact'];
 
 test('loads without console errors at 375 and 1440', async ({ page }) => {
   const errors = [];
@@ -72,6 +72,19 @@ test('contact form: invalid phone, success, failure fallback', async ({ page }) 
   await fillContact(page, '901234567');
   await expect(page.locator('#contact a[href^="tel:"]').first()).toBeVisible();
   await expect(page.locator('#contact form [role=alert] a[href^="tel:"]').first()).toBeVisible();
+});
+
+test('hardware: category filter narrows the catalogue', async ({ page }) => {
+  await page.setViewportSize({ width: 1440, height: 900 });
+  await page.goto('/');
+  const eq = page.locator('#equipment');
+  await eq.scrollIntoViewIfNeeded();
+  const cells = eq.locator('.cells > li');
+  const all = await cells.count();
+  await eq.getByRole('button', { name: 'Tarozi', exact: true }).click();
+  await expect(cells).not.toHaveCount(all);
+  await eq.getByRole('button', { name: 'Hammasi', exact: true }).click();
+  await expect(cells).toHaveCount(all);
 });
 
 test('hardware: selecting devices rolls the total, no cart', async ({ page }) => {
@@ -147,10 +160,10 @@ test('software tabs: arrow keys switch the screen', async ({ page }) => {
   await expect(shown.locator('xpath=ancestor::span[1]')).toHaveCSS('opacity', '1');
 });
 
-test('features: four rows, no fake step numbers', async ({ page }) => {
+test('features: four feature tiles, no fake step numbers', async ({ page }) => {
   await page.setViewportSize({ width: 1440, height: 900 });
   await page.goto('/');
-  const cards = page.locator('#features li');
+  const cards = page.locator('#features [data-feature]');
   await expect(cards).toHaveCount(4);
   await expect(page.locator('#features')).not.toContainText('01');
 });

@@ -1,35 +1,53 @@
-import { DatabaseBackup, GraduationCap, Headset } from './icons';
+import { GraduationCap, Headset } from './icons';
 import { SITE, formatPhone } from '../data/site';
 
-/** "We stay with you": migration, training, support, as ruled rows beside the heading. */
+/**
+ * How it starts and who stays with you, in one panel: the three real steps as numbered tiles,
+ * then training and the call centre (with its numbers) side by side.
+ */
 export const CareSection = ({ t, lang }) => {
   const c = t.care;
   const hours = SITE.supportHours?.[lang];
-  const items = [[DatabaseBackup, c.migration], [GraduationCap, c.training], [Headset, c.support]];
   return (
-    <section id="support" className="section">
-      <div className="wrap grid gap-10 lg:grid-cols-[minmax(0,5fr)_minmax(0,7fr)] lg:gap-16">
-        <header className="head">
+    <section id="support" className="panel">
+      <div className="wrap">
+        <header className="panel-head">
           <h2 className="t-h2">{c.title}</h2>
           <p className="t-lead">{c.lead}</p>
         </header>
-        <ul className="border-b" style={{ borderColor: 'var(--line)' }}>
-          {items.map(([Icon, it], k) => (
-            <li key={k} className="rule grid grid-cols-[28px_1fr] gap-x-4 py-6">
-              <Icon size={20} strokeWidth={1.5} className="mt-1 fg-3" />
+
+        <div className="mt-12 flex flex-wrap items-baseline justify-between gap-x-6 gap-y-1">
+          <h3 className="t-h3">{t.how.title}</h3>
+          <p className="fg-2">{t.how.lead}</p>
+        </div>
+        <ol className="mt-5 grid gap-3 md:grid-cols-3">
+          {[1, 2, 3].map((n) => (
+            <li key={n} className="tile flex flex-col gap-8 p-6 sm:p-7">
+              <span className="step-num num" aria-hidden="true">{n}</span>
               <div>
-                <h3 className="t-h3">{it.title}</h3>
-                <p className="fg-2 mt-1.5 max-w-[52ch]">{it.desc}</p>
-                {k === 2 && (
-                  <div className="mt-3">
-                    {hours && <p className="t-small">{c.support.hours}: {hours}</p>}
-                    <p className="flex flex-wrap gap-x-5 gap-y-1">{SITE.phones.map((p) => <a key={p} href={`tel:${p}`} className="link num whitespace-nowrap">{formatPhone(p)}</a>)}</p>
-                  </div>
-                )}
+                <h4 className="text-[19px] font-bold leading-snug">{t.how[`s${n}_title`]}</h4>
+                <p className="mt-2 fg-2">{t.how[`s${n}_desc`]}</p>
               </div>
             </li>
           ))}
-        </ul>
+        </ol>
+
+        <div className="mt-3 grid gap-3 md:grid-cols-2">
+          <div className="tile p-6 sm:p-7">
+            <GraduationCap size={24} strokeWidth={1.5} style={{ color: 'var(--accent)' }} />
+            <h3 className="t-h3 mt-5">{c.training.title}</h3>
+            <p className="mt-2 max-w-[48ch] fg-2">{c.training.desc}</p>
+          </div>
+          <div className="tile stage-card p-6 sm:p-7">
+            <Headset size={24} strokeWidth={1.5} style={{ color: 'var(--accent)' }} />
+            <h3 className="t-h3 mt-5">{c.support.title}</h3>
+            <p className="mt-2 max-w-[48ch] fg-2">{c.support.desc}</p>
+            {hours && <p className="t-small mt-3">{c.support.hours}: {hours}</p>}
+            <p className="mt-4 flex flex-wrap gap-2">
+              {SITE.phones.map((p) => <a key={p} href={`tel:${p}`} className="btn-secondary btn-sm num">{formatPhone(p)}</a>)}
+            </p>
+          </div>
+        </div>
       </div>
     </section>
   );

@@ -12,17 +12,15 @@ const SHOTS = [
 export const CourseAcademy = ({ t, onOpenLightbox }) => {
   const c = t.course;
   return (
-    <section id="course" className="section">
+    <section id="course" className="panel">
       <div className="wrap grid items-center gap-12 lg:grid-cols-[minmax(0,5fr)_minmax(0,7fr)] lg:gap-16">
         <div>
-          <header className="head">
-            <h2 className="t-h2">{c.title}</h2>
-            <p className="t-lead">{c.lead}</p>
-          </header>
+          <h2 className="t-h2">{c.title}</h2>
+          <p className="t-lead mt-4">{c.lead}</p>
           <p className="mt-5 max-w-[46ch]">{c.highlight}</p>
           <a href={SITE.courseUrl} target="_blank" rel="noopener" className="btn-primary mt-8">{c.cta}<ArrowUpRight size={16} strokeWidth={1.75} /></a>
         </div>
-        <div className="grid grid-cols-2 gap-3">
+        <div className="tile grid grid-cols-2 gap-3 p-3 sm:p-4">
           {SHOTS.map(([file, k, big]) => (
             <button key={file} type="button" onClick={() => onOpenLightbox(file, c[k])} aria-label={c[k]} className={`shot cursor-zoom-in !rounded-[10px] ${big ? 'col-span-2' : ''}`}>
               <Img name={file} alt={c[k]} sizes={big ? '(min-width: 1024px) 620px, 100vw' : '(min-width: 1024px) 310px, 50vw'} />

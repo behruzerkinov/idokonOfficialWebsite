@@ -19,24 +19,22 @@ export const PricingCalculator = ({ t, lang, onSelectPlan }) => {
   const includes = (k) => (k === 1 ? pr.plus.replace('{p}', names[0]) : k === 2 ? pr.plus2.replace('{a}', names[0]).replace('{b}', names[1]) : null);
 
   return (
-    <section id="pricing" className="section">
+    <section id="pricing" className="panel">
       <div className="wrap">
-        <div className="flex flex-col gap-8 lg:flex-row lg:items-end lg:justify-between">
-          <header className="head">
-            <h2 className="t-h2">{pr.title}</h2>
-            <p className="t-lead">{pr.lead}</p>
-          </header>
-          <div className="flex flex-col items-start gap-2 lg:items-end">
-            <div role="group" aria-label={pr.periodLabel} className="segmented">
-              {PERIODS.map((x) => (
-                <button key={x.key} type="button" aria-pressed={period === x.key} onClick={() => setPeriod(x.key)} className="seg min-w-[76px]">{pr[x.label]}</button>
-              ))}
-            </div>
-            <p className="t-small h-5" style={{ color: 'var(--accent)' }}>{p.badge ? pr[p.badge] : ''}</p>
+        <header className="panel-head">
+          <h2 className="t-h2">{pr.title}</h2>
+          <p className="t-lead">{pr.lead}</p>
+        </header>
+        <div className="mt-10 flex flex-wrap items-center gap-x-5 gap-y-2">
+          <div role="group" aria-label={pr.periodLabel} className="segmented">
+            {PERIODS.map((x) => (
+              <button key={x.key} type="button" aria-pressed={period === x.key} onClick={() => setPeriod(x.key)} className="seg min-w-[64px]">{pr[x.label]}</button>
+            ))}
           </div>
+          <p className="h-[22px]">{p.badge && <span className="chip">{pr[p.badge]}</span>}</p>
         </div>
 
-        <div className="mt-10 grid items-stretch gap-4 lg:grid-cols-3">
+        <div className="mt-6 grid items-stretch gap-3 lg:grid-cols-[1fr_1fr_1.2fr]">
           {SITE.plans.map((plan, k) => {
             const info = pr[plan.id];
             const total = plan[period];
@@ -44,7 +42,7 @@ export const PricingCalculator = ({ t, lang, onSelectPlan }) => {
             return (
               <article
                 key={plan.id}
-                className={`card relative flex flex-col p-6 sm:p-8 ${on ? 'stage-card' : ''}`}
+                className={`tile relative flex flex-col p-6 sm:p-8 ${on ? 'stage-card' : ''}`}
                 aria-label={on ? `${info.name} · ${pr.popular}` : info.name}
               >
                 <div className="flex items-baseline justify-between gap-3">

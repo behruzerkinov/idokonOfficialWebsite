@@ -1,5 +1,6 @@
 import { useRef, useState } from 'react';
 import { Img } from './Img';
+import { ArrowRight } from './icons';
 
 const TABS = [
   { id: 'pos', img: 'showcase_kassirlar' },
@@ -7,7 +8,7 @@ const TABS = [
   { id: 'stock', img: 'showcase_ombor' },
   { id: 'abc', img: 'showcase_analitika' },
 ];
-const SIZES = '(min-width: 1200px) 1136px, (min-width: 640px) calc(100vw - 64px), calc(100vw - 40px)';
+const SIZES = '(min-width: 1200px) 820px, (min-width: 1024px) 70vw, calc(100vw - 64px)';
 
 /**
  * Real admin screens behind a segmented control. All four stay mounted in one grid cell,
@@ -26,7 +27,7 @@ export const PosInteractiveShowcase = ({ t, onOpenLightbox }) => {
     if (focus) refs.current[k]?.focus();
   };
   const onKey = (e) => {
-    const map = { ArrowRight: i + 1, ArrowLeft: i - 1, Home: 0, End: TABS.length - 1 };
+    const map = { ArrowRight: i + 1, ArrowDown: i + 1, ArrowLeft: i - 1, ArrowUp: i - 1, Home: 0, End: TABS.length - 1 };
     if (e.key in map) { e.preventDefault(); select(map[e.key], true); }
   };
   const onTouchEnd = (e) => {
@@ -37,41 +38,42 @@ export const PosInteractiveShowcase = ({ t, onOpenLightbox }) => {
   };
 
   return (
-    <section id="software" className="section">
+    <section id="software" className="panel">
       <div className="wrap">
-        <div className="flex flex-col gap-8">
-          <header className="head">
-            <h2 className="t-h2">{s.title}</h2>
-            <p className="t-lead">{s.lead}</p>
-          </header>
-          <div role="tablist" aria-label={s.tablist} onKeyDown={onKey} className="segmented no-scrollbar max-w-full self-start overflow-x-auto">
+        <header className="panel-head">
+          <h2 className="t-h2">{s.title}</h2>
+          <p className="t-lead">{s.lead}</p>
+        </header>
+
+        <div className="tour mt-12">
+          <div role="tablist" aria-label={s.tablist} aria-orientation="vertical" onKeyDown={onKey} className="tour-tabs">
             {TABS.map((x, n) => (
               <button
                 key={x.id} ref={(el) => (refs.current[n] = el)} role="tab" id={`tab-${x.id}`} type="button"
                 aria-selected={i === n} aria-controls={`panel-${x.id}`} tabIndex={i === n ? 0 : -1} onClick={() => select(n)}
-                className="seg shrink-0"
+                className="tour-tab"
               >
-                {s.tabs[x.id]}
+                {s.tabs[x.id]}<ArrowRight size={18} strokeWidth={2} className="arrow hidden lg:block" />
               </button>
             ))}
           </div>
+
+          <div role="tabpanel" id={`panel-${tab.id}`} aria-labelledby={`tab-${tab.id}`} className="tile p-2 sm:p-3" onTouchStart={(e) => (touchX.current = e.touches[0].clientX)} onTouchEnd={onTouchEnd}>
+            <button type="button" onClick={() => onOpenLightbox(tab.img, s.tabs[tab.id])} aria-label={`${s.tabs[tab.id]}: ${s.zoom}`} className="shot grid w-full cursor-zoom-in" style={{ aspectRatio: '1359 / 757' }}>
+              {TABS.map((x, n) => (
+                <span key={x.id} className="col-start-1 row-start-1 transition-opacity duration-300" style={{ opacity: n === i ? 1 : 0 }}>
+                  <Img name={x.img} alt={n === i ? s.tabs[x.id] : ''} sizes={SIZES} className="h-full object-cover object-left-top" style={{ aspectRatio: '1359 / 757' }} />
+                </span>
+              ))}
+            </button>
+          </div>
         </div>
 
-        <div role="tabpanel" id={`panel-${tab.id}`} aria-labelledby={`tab-${tab.id}`} className="mt-10" onTouchStart={(e) => (touchX.current = e.touches[0].clientX)} onTouchEnd={onTouchEnd}>
-          <button type="button" onClick={() => onOpenLightbox(tab.img, s.tabs[tab.id])} aria-label={`${s.tabs[tab.id]}: ${s.zoom}`} className="shot grid w-full cursor-zoom-in" style={{ aspectRatio: '1359 / 757' }}>
-            {TABS.map((x, n) => (
-              <span key={x.id} className="col-start-1 row-start-1 transition-opacity duration-300" style={{ opacity: n === i ? 1 : 0 }}>
-                <Img name={x.img} alt={n === i ? s.tabs[x.id] : ''} sizes={SIZES} className="h-full object-cover object-left-top" style={{ aspectRatio: '1359 / 757' }} />
-              </span>
-            ))}
-          </button>
-        </div>
-
-        <ul className="mt-12 grid gap-x-8 gap-y-6 sm:grid-cols-2 lg:grid-cols-4">
+        <ul className="mt-12 grid gap-3 sm:grid-cols-2 lg:grid-cols-4">
           {[1, 2, 3, 4].map((n) => (
-            <li key={n} className="rule pt-5">
-              <h3 className="font-medium">{s[`p${n}_title`]}</h3>
-              <p className="t-small mt-1.5">{s[`p${n}_desc`]}</p>
+            <li key={n} className="tile p-6">
+              <h3 className="text-[17px] font-bold">{s[`p${n}_title`]}</h3>
+              <p className="t-small mt-2">{s[`p${n}_desc`]}</p>
             </li>
           ))}
         </ul>

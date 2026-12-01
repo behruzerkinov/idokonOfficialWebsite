@@ -13,7 +13,7 @@ Mode: Persuade. Audience: small shop owners in Uzbekistan, Uzbek first, mostly o
 
 THESIS: One sale, followed to the last so'm (2026-12-01).
 
-FIRST VIEWPORT: A very large left-aligned headline with the key phrase in green, one sentence, the two actions, the proverb card on wide screens, then the real till and phone.
+FIRST VIEWPORT: A deep-green panel under a floating pill nav: a very large centred headline with the key phrase in green, one sentence, the two actions, three claim pills, then the real till and phone rising out of the panel's lower edge.
 
 SIGNATURE: Scrolling plays one sale on the phone.
 

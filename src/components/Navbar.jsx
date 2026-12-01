@@ -1,5 +1,5 @@
 import { useEffect, useRef, useState, useCallback } from 'react';
-import { Check, Globe, Menu, Moon, Sun, X } from './icons';
+import { ArrowRight, Check, Globe, Menu, Moon, Sun, X } from './icons';
 import { scrollToId } from '../lib/scroll';
 
 const LANGS = [
@@ -7,7 +7,7 @@ const LANGS = [
   { code: 'ru', short: 'RU', name: 'Русский' },
   { code: 'en', short: 'EN', name: 'English' },
 ];
-const LINKS = ['features', 'equipment', 'integrations', 'pricing', 'course', 'contact'];
+const LINKS = ['features', 'integrations', 'pricing', 'equipment', 'course', 'contact'];
 
 /** Language picker: compact trigger, small menu. Closes on pick, outside click and Escape. */
 export const LangMenu = ({ lang, setLang, label, up = false, full = false }) => {
@@ -106,13 +106,13 @@ export const Navbar = ({ lang, setLang, t, isDark, toggleTheme, onOpenDemo }) =>
   return (
     <header className="site-header">
       <a href="#main" className="sr-only focus:not-sr-only focus:absolute focus:left-4 focus:top-3 focus:rounded-lg focus:bg-[var(--card)] focus:px-3 focus:py-2">{t.skip}</a>
-      <div className="wrap flex h-full items-center gap-6">
+      <div className="flex h-full items-center gap-4 pl-5 pr-2.5">
         <a href="#home" onClick={nav('home')} aria-label="iDokon" className="flex shrink-0 items-center">
           <img src="/img/logo-196.webp" alt="iDokon" width="98" height="30" className="h-7 w-auto" />
         </a>
 
-        <nav aria-label="Main" className="hidden lg:block">
-          <ul className="flex">
+        <nav aria-label="Main" className="hidden xl:block">
+          <ul className="flex gap-0.5">
             {LINKS.map((id) => (
               <li key={id}><a href={`#${id}`} aria-current={active === id ? 'true' : undefined} onClick={nav(id)} className="nav-link">{t.nav[id]}</a></li>
             ))}
@@ -124,20 +124,20 @@ export const Navbar = ({ lang, setLang, t, isDark, toggleTheme, onOpenDemo }) =>
             <LangMenu lang={lang} setLang={setLang} label={t.nav.language} />
             {Theme}
           </div>
-          <button type="button" onClick={onOpenDemo} className="btn-primary btn-sm ml-2 hidden sm:inline-flex">{t.nav.tryDemo}</button>
-          <button type="button" className="icon-btn -mr-2 lg:hidden" aria-label={t.menu.open} onClick={() => menu.current?.showModal()}><Menu size={20} strokeWidth={1.5} /></button>
+          <button type="button" onClick={onOpenDemo} className="btn-primary btn-sm ml-1 hidden sm:inline-flex">{t.nav.tryDemo}</button>
+          <button type="button" className="icon-btn xl:hidden" aria-label={t.menu.open} onClick={() => menu.current?.showModal()}><Menu size={20} strokeWidth={1.5} /></button>
         </div>
       </div>
 
       <dialog ref={menu} className="menu" aria-label={t.menu.open}>
         <div className="wrap flex h-full flex-col">
-          <div className="flex h-[60px] items-center justify-between">
+          <div className="flex h-[80px] items-center justify-between">
             <img src="/img/logo-196.webp" alt="" width="98" height="30" className="h-7 w-auto" />
             <button type="button" onClick={() => menu.current?.close()} className="icon-btn -mr-2" aria-label={t.menu.close}><X size={20} strokeWidth={1.5} /></button>
           </div>
           <nav className="mt-4 flex flex-col" aria-label="Mobile">
             {LINKS.map((id) => (
-              <a key={id} href={`#${id}`} onClick={nav(id)} aria-current={active === id ? 'true' : undefined} className="menu-link">{t.nav[id]}</a>
+              <a key={id} href={`#${id}`} onClick={nav(id)} aria-current={active === id ? 'true' : undefined} className="menu-link">{t.nav[id]}<ArrowRight size={20} strokeWidth={1.5} className="fg-3" /></a>
             ))}
           </nav>
           <button type="button" onClick={() => { menu.current?.close(); onOpenDemo(); }} className="btn-primary mt-8 w-full">{t.nav.tryDemo}</button>

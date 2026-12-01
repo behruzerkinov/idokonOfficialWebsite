@@ -3,7 +3,7 @@ const words = (line) => line.split(' ').flatMap((w, i) => [i ? ' ' : '', <span k
 
 /** Closing: the owner's two lines and the one action, on the stage. */
 export const Statement = ({ t, onOpenDemo }) => (
-  <section className="closing stage-card">
+  <section className="panel closing stage-card">
     <div className="wrap text-center">
       <h2 className="t-h2 mx-auto max-w-[18ch] !text-[clamp(2.25rem,1.2rem+4.4vw,5rem)]">
         <span className="reveal-line block">{words(t.closing.w1)}</span>
