@@ -11,7 +11,7 @@ Marketing site for **iDokon** (shop POS software, Uzbekistan). React 19 + Vite 6
 - Hardware is shown as a catalogue with a running total. No cart, no checkout, no "add to cart".
 - Payment and fiscal partners (Click, Payme, Uzum, Arca, Multikassa) each get their own cell or card, never merged.
 - For questions the site cannot answer, send visitors to the call centre.
-- No Theme Studio and no palette editor: light/dark toggle only. Dark is the default.
+- No Theme Studio and no palette editor: light/dark toggle only. The default follows the device setting (owner, 2026-12-01); the live site still defaults to dark until the CRM design system is applied.
 - Prefer current platform features over libraries or legacy patterns (CSS scroll-driven animations, `light-dark()`, native `<dialog>`, `@starting-style`, View Transitions). Less code for the same result.
 - After every change: `bun run build`, `bun run check:i18n`, `bun run test`, `bun run test:e2e` (`PW_CHANNEL=chrome` if Playwright browsers are missing). Check for horizontal overflow at 360/375 in **all three languages**, and keep CLS at 0. Then push straight to `main`.
 - **Append an entry to the history below every time something changes.**
@@ -26,6 +26,7 @@ Marketing site for **iDokon** (shop POS software, Uzbekistan). React 19 + Vite 6
 - `src/components/icons.jsx`: inline line icons (Lucide paths), no icon package.
 - `src/components/BelowFold.jsx`: everything under the hero, one lazy chunk.
 - `src/lib/scroll.js`: in-page navigation (`scrollToId`); `src/lib/theme.js`: dark toggle.
+- `design-system/`: proposed CRM-style design system (`crm.css`, `preview.html`, `DESIGN.md`); not yet used by the live site.
 - `api/lead.js`: lead delivery to Telegram (off while `SITE.leadsEnabled` is false).
 - `PRODUCT.md` (product truth), `DESIGN.md` + `.impeccable/design.json` (the built visual system), `.impeccable/surfaces/src-app-jsx.md` (direction contract). Project skills in `.claude/skills/` (impeccable for design, ponytail for smallest-change coding).
 
@@ -143,6 +144,15 @@ Marketing site for **iDokon** (shop POS software, Uzbekistan). React 19 + Vite 6
       "Hero motto badge: the proverb in the signage face, its one-line meaning and 'O‘zbek xalq maqoli', on a raised card with the float shadow. From 1280px it sits in the hero's empty right side, level with the action buttons; below that it follows the buttons. It never covers the screenshots.",
       "Kept the line-map navigation (desktop and the phone menu). DESIGN.md, .impeccable/design.json and the surface brief updated to match.",
       "Checks: build, i18n (228 keys), 8 API tests, 22 e2e (1 skipped offline); no page overflow and CLS 0 at 360/375 in uz/ru/en. Lighthouse mobile 97/100/100/100, desktop 100/100/100/100."
+    ]
+  },
+  {
+    "date": "2026-12-01",
+    "summary": "Proposed CRM-style design system from the owner's Airbnb host calendar reference; default theme now follows the device.",
+    "changes": [
+      "New design-system/ folder: crm.css (Onest only at 400/500/600, neutral light-dark tokens, green for the main action and status, underline tabs, hairline cards, cell grid, pill buttons, switch, fields, chips), preview.html (specimen with real hardware and plan prices, Uzbek copy) and DESIGN.md.",
+      "Owner rule changed: the default theme follows the device. The toggle stays; there is no palette editor.",
+      "The live site is unchanged (including its dark default) until the owner approves the preview."
     ]
   }
 ]

@@ -1,0 +1,183 @@
+<!doctype html>
+<html lang="uz">
+<head>
+<meta charset="utf-8">
+<meta name="viewport" content="width=device-width, initial-scale=1">
+<title>iDokon CRM dizayn tizimi</title>
+<link rel="icon" href="../public/favicon.png">
+<link rel="stylesheet" href="crm.css">
+<style>
+  /* Page layout only; every component comes from crm.css */
+  .top { display: flex; align-items: center; justify-content: space-between; gap: var(--s-5); padding: var(--s-2) var(--s-5) 0; border-bottom: 1px solid var(--line); flex-wrap: wrap; }
+  .brand { display: flex; align-items: center; gap: var(--s-2); font-weight: 600; min-height: 48px; }
+  .top .tabs { order: 3; width: 100%; }
+  @media (min-width: 900px) { .top { flex-wrap: nowrap; padding-top: var(--s-3); } .top .tabs { order: 0; width: auto; } }
+  .workspace { display: grid; grid-template-columns: minmax(0, 1fr); }
+  @media (min-width: 1100px) { .workspace { grid-template-columns: minmax(0, 1fr) 400px; } .panel { border-left: 1px solid var(--line); } }
+  .pad { padding: var(--s-6) var(--s-5); }
+  .bar { display: flex; align-items: flex-end; justify-content: space-between; gap: var(--s-4); flex-wrap: wrap; }
+  .stack { display: grid; gap: var(--s-3); align-content: start; }
+  .panel .tabs { border-bottom: 1px solid var(--line); margin: var(--s-5) 0; }
+  .plan { display: block; width: 100%; text-align: left; }
+  .specs { border-top: 1px solid var(--line); }
+  .spec { padding: var(--s-7) var(--s-5); border-bottom: 1px solid var(--line); display: grid; gap: var(--s-5); grid-template-columns: minmax(0, 1fr); }
+  @media (min-width: 900px) { .spec { grid-template-columns: 240px minmax(0, 1fr); } }
+  .swatches { display: grid; gap: var(--s-4); grid-template-columns: repeat(auto-fill, minmax(130px, 1fr)); }
+  .swatch i { display: block; height: 64px; border-radius: var(--r-md); border: 1px solid var(--line); margin-bottom: var(--s-2); }
+  .flow { display: flex; flex-wrap: wrap; align-items: center; gap: var(--s-3); }
+  .fields { display: grid; gap: var(--s-4); grid-template-columns: repeat(auto-fit, minmax(min(100%, 240px), 1fr)); align-items: start; }
+</style>
+</head>
+<body>
+
+<header class="top">
+  <span class="brand"><img src="../public/favicon.png" alt="" width="32" height="32"> iDokon</span>
+  <nav class="tabs" aria-label="Bo‘limlar">
+    <a class="tab" href="#ish" aria-current="page">Qurilmalar</a>
+    <a class="tab" href="#ranglar">Ranglar</a>
+    <a class="tab" href="#matn">Shrift</a>
+    <a class="tab" href="#elementlar">Elementlar</a>
+  </nav>
+  <button class="btn btn-pill" id="theme" type="button">Mavzuni almashtirish</button>
+</header>
+
+<main>
+<div class="workspace" id="ish">
+  <section aria-labelledby="hw-title">
+    <div class="pad bar">
+      <h1 class="title" id="hw-title">Qurilmalar</h1>
+      <p class="label body-2">Tanlangan: <span class="num" id="count">0</span> ta · Jami <strong class="num" id="total">0 so‘m</strong></p>
+    </div>
+    <div class="cells" id="cells"></div>
+  </section>
+
+  <aside class="panel pad" aria-labelledby="plan-title">
+    <h2 class="heading" id="plan-title">Tariflar</h2>
+    <p class="body-2 label">Biznesingizga mos tarifni tanlang</p>
+    <div class="tabs" role="tablist" aria-label="To'lov davri">
+      <button class="tab" role="tab" type="button" data-period="monthly" aria-selected="true">1 oy</button>
+      <button class="tab" role="tab" type="button" data-period="6m" aria-selected="false">6 oy</button>
+      <button class="tab" role="tab" type="button" data-period="12m" aria-selected="false">12 oy</button>
+    </div>
+    <div class="stack" id="plans">
+      <button type="button" class="card plan" aria-pressed="false" data-monthly="100000" data-6m="500000" data-12m="1000000">
+        <span class="label">Start</span><br><span class="figure">100 000 so‘m</span><br><span class="caption">Kichik do‘konlar uchun</span>
+      </button>
+      <button type="button" class="card plan" aria-pressed="false" data-monthly="150000" data-6m="750000" data-12m="1500000">
+        <span class="label">Standart</span><br><span class="figure">150 000 so‘m</span><br><span class="caption">O‘sib borayotgan do‘konlar uchun</span>
+      </button>
+      <button type="button" class="card plan" aria-pressed="true" data-selected="true" data-monthly="250000" data-6m="1250000" data-12m="2500000">
+        <span class="row"><span class="label">Premium</span><span class="chip chip-accent">Ommabop</span></span><span class="figure">250 000 so‘m</span><br><span class="caption">Katta do‘konlar va savdo tarmoqlari uchun</span>
+      </button>
+      <button type="button" class="btn btn-primary">Tarifni tanlang</button>
+    </div>
+  </aside>
+</div>
+
+<div class="specs">
+  <section class="spec" id="ranglar">
+    <h2 class="heading">Ranglar</h2>
+    <div class="swatches" id="swatches"></div>
+  </section>
+
+  <section class="spec" id="matn">
+    <div class="stack"><h2 class="heading">Shrift</h2><p class="caption">Onest: 400, 500, 600</p></div>
+    <div class="stack">
+      <div><p class="caption">Title · 32 / 600</p><p class="title">Savdo hisoboti</p></div>
+      <div><p class="caption">Heading · 22 / 600</p><p class="heading">Qoldiqlar va ABC tahlil</p></div>
+      <div><p class="caption">Subheading · 18 / 600</p><p class="subheading">Управление инвентаризацией</p></div>
+      <div><p class="caption">Body · 16 / 400</p><p>Naqd, karta va QR to‘lovni bir bosishda qabul qilib, xatolikni kamaytiradi.</p></div>
+      <div><p class="caption">Label · 14 / 500</p><p class="label" style="font-weight:500">Ta’minotchilar va mijozlar bilan hisob-kitob</p></div>
+      <div><p class="caption">Figure · 36 / 600</p><p class="figure">3 694 875 so‘m</p></div>
+    </div>
+  </section>
+
+  <section class="spec" id="elementlar">
+    <h2 class="heading">Elementlar</h2>
+    <div class="stack" style="gap: var(--s-6)">
+      <div class="flow">
+        <button class="btn btn-primary" type="button">Demo ishlatib ko‘rish</button>
+        <button class="btn btn-pill" type="button">Kattalashtirish</button>
+        <button class="btn btn-text" type="button">Bog‘lanish</button>
+        <button class="btn btn-primary" type="button" disabled>Faol emas</button>
+        <span class="chip chip-accent">Yangi</span>
+        <span class="chip">Premium</span>
+      </div>
+      <div class="fields">
+        <label class="stack"><span class="label">Ismingiz</span><input class="field" placeholder="Ism"></label>
+        <label class="stack"><span class="label">Telefon</span><input class="field" type="tel" aria-invalid="true" aria-describedby="tel-error" value="+998 99"><span class="error" id="tel-error">Raqamni to‘liq kiriting.</span></label>
+      </div>
+      <label class="card row"><span class="label">Kalit (yoqish va o‘chirish)</span><input class="switch" type="checkbox" role="switch" checked></label>
+    </div>
+  </section>
+</div>
+</main>
+
+<script>
+  const money = (n) => `${String(n).replace(/\B(?=(\d{3})+(?!\d))/g, ' ')} so‘m`;
+
+  // Names and prices copied from src/data/mockData.js
+  const devices = [
+    ['Monoblok J/s POS', 3694875], ['POS monoblok', 4802000], ['Xprinter 365B', 751500],
+    ['Xprinter Check Q‑80', 626250], ['WINSON A780', 751500], ['Pul qo‘yish uchun quti', 751500],
+    ['Rongta 1510', 5886750], ['Shtrix kodli savdo tarozisi', 7142250], ['TMA tarozi', 4383750],
+  ];
+  const cells = document.getElementById('cells');
+  for (const [name, price] of devices) {
+    const b = document.createElement('button');
+    b.type = 'button';
+    b.className = 'cell';
+    b.setAttribute('aria-pressed', 'false');
+    b.dataset.price = price;
+    b.innerHTML = `<span class="cell-name">${name}</span><span class="cell-price">${money(price)}</span>`;
+    cells.append(b);
+  }
+  // Fill the last row so the grid's line colour never shows as a grey block
+  const fillers = [];
+  function fill() {
+    fillers.splice(0).forEach((f) => f.remove());
+    const columns = getComputedStyle(cells).gridTemplateColumns.split(' ').length;
+    for (let i = devices.length % columns; i && i < columns; i++) {
+      const f = document.createElement('div');
+      f.className = 'cell';
+      f.setAttribute('aria-hidden', 'true');
+      f.style.pointerEvents = 'none';
+      cells.append(f);
+      fillers.push(f);
+    }
+  }
+  new ResizeObserver(fill).observe(cells);
+
+  cells.addEventListener('click', (e) => {
+    const cell = e.target.closest('button');
+    if (!cell) return;
+    cell.setAttribute('aria-pressed', cell.getAttribute('aria-pressed') !== 'true');
+    const picked = [...cells.querySelectorAll('[aria-pressed="true"]')];
+    document.getElementById('count').textContent = picked.length;
+    document.getElementById('total').textContent = money(picked.reduce((sum, c) => sum + Number(c.dataset.price), 0));
+  });
+
+  const plans = [...document.querySelectorAll('.plan')];
+  for (const plan of plans) plan.addEventListener('click', () => {
+    for (const p of plans) { p.dataset.selected = p === plan; p.setAttribute('aria-pressed', p === plan); }
+  });
+  const periods = [...document.querySelectorAll('[data-period]')];
+  for (const tab of periods) tab.addEventListener('click', () => {
+    for (const t of periods) t.setAttribute('aria-selected', t === tab);
+    for (const p of plans) p.querySelector('.figure').textContent = money(p.getAttribute(`data-${tab.dataset.period}`));
+  });
+
+  const swatches = document.getElementById('swatches');
+  for (const [token, use] of [['bg', 'Sahifa'], ['surface', 'Kartochka'], ['muted', 'Ustiga borilganda'], ['fg', 'Asosiy matn'], ['fg-2', 'Ikkinchi darajali matn'], ['line', 'Chiziq'], ['control', 'Maydon chegarasi'], ['accent', 'Asosiy harakat']]) {
+    swatches.insertAdjacentHTML('beforeend', `<div class="swatch"><i style="background: var(--${token})"></i><p class="label">--${token}</p><p class="caption">${use}</p></div>`);
+  }
+
+  // Theme: follows the device until the visitor presses the toggle
+  document.getElementById('theme').addEventListener('click', () => {
+    const root = document.documentElement;
+    const dark = root.dataset.theme ? root.dataset.theme === 'dark' : matchMedia('(prefers-color-scheme: dark)').matches;
+    root.dataset.theme = dark ? 'light' : 'dark';
+  });
+</script>
+</body>
+</html>
