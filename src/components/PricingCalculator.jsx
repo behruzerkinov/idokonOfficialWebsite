@@ -19,7 +19,7 @@ export const PricingCalculator = ({ t, lang, onSelectPlan }) => {
   const includes = (k) => (k === 1 ? pr.plus.replace('{p}', names[0]) : k === 2 ? pr.plus2.replace('{a}', names[0]).replace('{b}', names[1]) : null);
 
   return (
-    <section id="pricing" className="section section-alt">
+    <section id="pricing" className="section">
       <div className="wrap">
         <div className="flex flex-col gap-8 lg:flex-row lg:items-end lg:justify-between">
           <header className="head">
@@ -45,16 +45,16 @@ export const PricingCalculator = ({ t, lang, onSelectPlan }) => {
               <article
                 key={plan.id}
                 className="card relative flex flex-col p-6 sm:p-7"
-                style={on ? { boxShadow: 'inset 0 0 0 2px var(--accent)' } : undefined}
+                style={on ? { boxShadow: 'inset 0 0 0 2px var(--fg)' } : undefined}
                 aria-label={on ? `${info.name} · ${pr.popular}` : info.name}
               >
                 <div className="flex items-baseline justify-between gap-3">
                   <h3 className="t-h3">{info.name}</h3>
-                  {on && <p className="text-[13px] font-medium" style={{ color: 'var(--accent)' }}>{pr.popular}</p>}
+                  {on && <p className="chip">{pr.popular}</p>}
                 </div>
                 <p className="t-small mt-1 lg:min-h-[3em]">{info.subtitle}</p>
                 <p className="mt-6 flex flex-wrap items-baseline gap-x-2">
-                  <NumberRoll value={Math.round(total / p.months)} className="text-[36px] font-medium leading-none" />
+                  <NumberRoll value={Math.round(total / p.months)} className="text-[36px] font-semibold leading-none tracking-[-0.02em]" />
                   <span className="fg-3 text-[14px]">{currencyLabel(lang)} / {pr.perMonth}</span>
                 </p>
                 <p className="t-small mt-2 h-5">{period !== 'monthly' && <>{pr.total}: <span className="num">{formatPrice(total, lang)}</span></>}</p>
@@ -67,7 +67,7 @@ export const PricingCalculator = ({ t, lang, onSelectPlan }) => {
                         <Check size={16} strokeWidth={1.75} className="mt-[4px] shrink-0 fg-3" aria-hidden="true" />
                         <span className="fg-2">
                           {f}
-                          {NEW_FEATURE[plan.id] === n && <span className="ml-2 text-[13px] font-medium" style={{ color: 'var(--accent)' }}>{pr.isNew}</span>}
+                          {NEW_FEATURE[plan.id] === n && <span className="chip ml-2">{pr.isNew}</span>}
                         </span>
                       </li>
                     ))}

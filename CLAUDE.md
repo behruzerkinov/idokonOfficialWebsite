@@ -11,7 +11,7 @@ Marketing site for **iDokon** (shop POS software, Uzbekistan). React 19 + Vite 6
 - Hardware is shown as a catalogue with a running total. No cart, no checkout, no "add to cart".
 - Payment and fiscal partners (Click, Payme, Uzum, Arca, Multikassa) each get their own cell or card, never merged.
 - For questions the site cannot answer, send visitors to the call centre.
-- No Theme Studio and no palette editor: light/dark toggle only. The default follows the device setting (owner, 2026-12-01); the live site still defaults to dark until the CRM design system is applied.
+- No Theme Studio and no palette editor: light/dark toggle only. The default follows the device setting (owner, 2026-12-01).
 - Prefer current platform features over libraries or legacy patterns (CSS scroll-driven animations, `light-dark()`, native `<dialog>`, `@starting-style`, View Transitions). Less code for the same result.
 - After every change: `bun run build`, `bun run check:i18n`, `bun run test`, `bun run test:e2e` (`PW_CHANNEL=chrome` if Playwright browsers are missing). Check for horizontal overflow at 360/375 in **all three languages**, and keep CLS at 0. Then push straight to `main`.
 - **Append an entry to the history below every time something changes.**
@@ -20,15 +20,14 @@ Marketing site for **iDokon** (shop POS software, Uzbekistan). React 19 + Vite 6
 
 - `src/data/site.js`: facts (phones, links, plans and prices, claims, `leadsEnabled`), `formatNum` / `formatPrice`.
 - `src/data/translations.js`: all copy, same keys in every language (`bun run check:i18n`).
-- `src/index.css`: warm neutral tokens (light-dark), Onest + digits-only mono (`.num`, the till-receipt signature), type scale (weights 400/500), cards, buttons, hero stage, dialogs, FAQ, `NumberRoll`.
-- `public/fonts/`: self-hosted Onest (latin, latin-ext, cyrillic) and a 2 KB digits-only JetBrains Mono subset, both OFL; `font-display: optional` + preload, so no swap shift.
+- `src/index.css`: CRM-style tokens (light-dark), Onest only at 400/500/600, type scale, cards, buttons, underline tabs, cell grid, hero stage, dialogs, FAQ, `NumberRoll`.
+- `public/fonts/`: self-hosted Onest (latin, latin-ext, cyrillic), OFL; `font-display: optional` + preload, so no swap shift.
 - `src/components/Img.jsx` + `scripts/images.mjs` (`bun run images`, needs ffmpeg): masters live in `assets/` (screens, hardware, phones), responsive AVIF/WebP go to `public/img/`; phone screenshots keep their transparency (AVIF alpha plane). Every image has width/height; lazy ones fade in once decoded.
 - `src/components/icons.jsx`: inline line icons (Lucide paths), no icon package.
 - `src/components/BelowFold.jsx`: everything under the hero, one lazy chunk.
-- `src/lib/scroll.js`: in-page navigation (`scrollToId`); `src/lib/theme.js`: dark toggle.
-- `design-system/`: proposed CRM-style design system (`crm.css`, `preview.html`, `DESIGN.md`); not yet used by the live site.
+- `src/lib/scroll.js`: in-page navigation (`scrollToId`); `src/lib/theme.js`: device theme + toggle.
 - `api/lead.js`: lead delivery to Telegram (off while `SITE.leadsEnabled` is false).
-- `PRODUCT.md` (product truth), `DESIGN.md` + `.impeccable/design.json` (the built visual system), `.impeccable/surfaces/src-app-jsx.md` (direction contract). Project skills in `.claude/skills/` (impeccable for design, ponytail for smallest-change coding).
+- `PRODUCT.md` (product truth), `DESIGN.md` (the built visual system), `.impeccable/surfaces/src-app-jsx.md` (direction contract). Project skills in `.claude/skills/` (impeccable for design, ponytail for smallest-change coding).
 
 ## History
 
@@ -153,6 +152,19 @@ Marketing site for **iDokon** (shop POS software, Uzbekistan). React 19 + Vite 6
       "New design-system/ folder: crm.css (Onest only at 400/500/600, neutral light-dark tokens, green for the main action and status, underline tabs, hairline cards, cell grid, pill buttons, switch, fields, chips), preview.html (specimen with real hardware and plan prices, Uzbek copy) and DESIGN.md.",
       "Owner rule changed: the default theme follows the device. The toggle stays; there is no palette editor.",
       "The live site is unchanged (including its dark default) until the owner approves the preview."
+    ]
+  },
+  {
+    "date": "2026-12-01",
+    "summary": "Applied the CRM-style design system to the live site; the theme now follows the device by default.",
+    "changes": [
+      "Type: Onest only (400/500/600); removed Unbounded and the till digit font and their files.",
+      "Colour and shape: white / near-black surfaces with hairline section rules instead of bands; green for actions, links and chips; selection drawn in the text colour; secondary buttons are hairline pills.",
+      "Navigation: the line map is now plain underline tabs; the phone menu is ruled rows. Removed the cobalt tile hall from the closing.",
+      "Hardware: the carousel and its view-all toggle became one cell grid (2 columns on phones, 3 from 640px) with the running total in a side panel. Removed 4 unused strings per language.",
+      "Theme: follows the device, including live changes, until the visitor uses the toggle.",
+      "Records: root DESIGN.md rewritten; design-system/ proposal folder and the old .impeccable/design.json removed; surface brief updated.",
+      "Checks: build, i18n (224 keys), 8 API tests, 23 e2e (1 skipped offline, new theme test); no page overflow, clipped buttons or layout shift in uz/ru/en at 360, 375, 1024 and 1440. Lighthouse mobile 96/100/100/100, desktop 100/100/100/100."
     ]
   }
 ]

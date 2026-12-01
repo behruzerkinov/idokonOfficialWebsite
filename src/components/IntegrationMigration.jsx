@@ -10,7 +10,7 @@ const GROUPS = [
 export const IntegrationMigration = ({ t, onOpenContact }) => {
   const i = t.integrations;
   return (
-    <section id="integrations" className="section section-alt">
+    <section id="integrations" className="section">
       <div className="wrap grid gap-12 lg:grid-cols-[minmax(0,5fr)_minmax(0,7fr)] lg:gap-16">
         <div>
           <header className="head">

@@ -3,20 +3,11 @@
 @tailwind utilities;
 
 /*
-  iDokon as one Tashkent Metro line through a shop's day (direction contract: .impeccable/surfaces/src-app-jsx.md).
-  Tunnel ink (dark, default) or platform marble (light); the line in iDokon green; glazed cobalt tile halls for the
-  two quiet moments; station signage type (Unbounded) for headlines; money in till digits.
-  Contrast (WCAG): --fg-2 on --bg 7.9:1 dark / 7.6:1 light; --fg-3 on --bg-alt 5.6:1 / 4.9:1;
-  --accent on --bg 8.1:1 / 5.0:1; --on-cobalt-2 on --cobalt 6.3:1.
+  iDokon in a CRM register (rules: DESIGN.md): quiet white or near-black surfaces, hairlines, large clear figures.
+  The theme follows the device; the toggle stores the visitor's own choice.
+  Contrast (light / dark): --fg on --bg 15.9 / 16.7; --fg-2 6.0 / 8.2; --accent-ink on --accent 5.4 / 7.6;
+  --control on --card 3.5 / 3.8.
 */
-
-/* Unbounded (OFL), the station signage voice, weight 500 only */
-@font-face { font-family: 'Unbounded'; font-weight: 500; font-display: optional; src: url('/fonts/unbounded-500-latin.woff2') format('woff2');
-  unicode-range: U+0000-00FF, U+0131, U+0152-0153, U+02BB-02BC, U+02C6, U+02DA, U+02DC, U+0304, U+0308, U+0329, U+2000-206F, U+20AC, U+2122, U+2191, U+2193, U+2212, U+2215, U+FEFF, U+FFFD; }
-@font-face { font-family: 'Unbounded'; font-weight: 500; font-display: optional; src: url('/fonts/unbounded-500-latin-ext.woff2') format('woff2');
-  unicode-range: U+0100-02BA, U+02BD-02C5, U+02C7-02CC, U+02CE-02D7, U+02DD-02FF, U+1D00-1DBF, U+1E00-1E9F, U+1EF2-1EFF, U+2020, U+20A0-20AB, U+20AD-20C4, U+2113, U+2C60-2C7F, U+A720-A7FF; }
-@font-face { font-family: 'Unbounded'; font-weight: 500; font-display: optional; src: url('/fonts/unbounded-500-cyrillic.woff2') format('woff2');
-  unicode-range: U+0301, U+0400-045F, U+0490-0491, U+04B0-04B1, U+2116; }
 
 /* Onest (OFL) for the interface; latin covers Uzbek o‘ g‘ (U+2018), latin-ext and cyrillic load only when used */
 @font-face { font-family: 'Onest'; font-weight: 400 600; font-display: optional; src: url('/fonts/onest-latin.woff2') format('woff2');
@@ -25,34 +16,24 @@
   unicode-range: U+0100-02BA, U+02BD-02C5, U+02C7-02CC, U+02CE-02D7, U+02DD-02FF, U+1D00-1DBF, U+1E00-1E9F, U+1EF2-1EFF, U+2020, U+20A0-20AB, U+20AD-20C4, U+2113, U+2C60-2C7F, U+A720-A7FF; }
 @font-face { font-family: 'Onest'; font-weight: 400 600; font-display: optional; src: url('/fonts/onest-cyrillic.woff2') format('woff2');
   unicode-range: U+0301, U+0400-045F, U+0490-0491, U+04B0-04B1, U+2116; }
-/* JetBrains Mono (OFL), digits only (2 KB): prices and totals read like a till printout */
-@font-face { font-family: 'Till Digits'; font-weight: 400 500; font-display: optional; src: url('/fonts/mono-digits.woff2') format('woff2');
-  unicode-range: U+0020, U+0025, U+002B-002F, U+0030-0039, U+00A0, U+2009, U+202F, U+2212; }
-
 @layer base {
   :root {
     color-scheme: light;
     interpolate-size: allow-keywords;
-    --bg: light-dark(#f3f1ec, #0e1114);
-    --bg-alt: light-dark(#ebe8e1, #12161a);
-    --card: light-dark(#fdfcf9, #181d21);
-    --raised: light-dark(#e3dfd6, #20272c);
-    --fg: light-dark(#15191c, #eef0ec);
-    --fg-2: light-dark(#4f575b, #a8b0b2);
-    --fg-3: light-dark(#5c6468, #8a9396);
-    --line: light-dark(rgb(21 25 28 / 0.11), rgb(238 240 236 / 0.09));
-    --cobalt: #1c3d8f;
-    --on-cobalt: #f2f5fb;
-    --on-cobalt-2: #c3cfeb;
+    --bg: light-dark(#ffffff, #121212);
+    --card: light-dark(#ffffff, #1a1a1a);
+    --raised: light-dark(#f2f2f2, #242424);
+    --fg: light-dark(#222222, #f2f2f2);
+    --fg-2: light-dark(#636363, #ababab);
+    --fg-3: var(--fg-2);
+    --line: light-dark(#dddddd, #333333);
+    --control: light-dark(#8a8a8a, #767676);
     --accent: light-dark(#0b7a3e, #2fbf6b);
-    --accent-hover: light-dark(#096834, #3fcc7a);
-    --accent-ink: light-dark(#ffffff, #0b1a10);
-    --shadow: light-dark(0 1px 2px rgb(31 27 22 / 0.05), 0 1px 2px rgb(0 0 0 / 0.3));
-    --shadow-float: light-dark(0 12px 32px -12px rgb(31 27 22 / 0.18), 0 16px 40px -16px rgb(0 0 0 / 0.6));
+    --accent-hover: light-dark(#096834, #4bcb80);
+    --accent-ink: light-dark(#ffffff, #08190f);
+    --shadow-float: 0 12px 32px -12px light-dark(rgb(0 0 0 / 0.18), rgb(0 0 0 / 0.6));
     --ease: cubic-bezier(0.22, 1, 0.36, 1);
     --font: 'Onest', -apple-system, BlinkMacSystemFont, 'Segoe UI', Roboto, Arial, sans-serif;
-    --font-num: 'Till Digits', ui-monospace, 'SF Mono', Menlo, Consolas, monospace;
-    --font-sign: 'Unbounded', var(--font);
   }
   :root.dark { color-scheme: dark; }
 
@@ -62,72 +43,79 @@
     font-size: 16px; line-height: 1.6; -webkit-font-smoothing: antialiased; -moz-osx-font-smoothing: grayscale; overflow-x: clip;
   }
   @media (max-width: 767px) { body { padding-bottom: 72px; } }
-  h1, h2, h3 { text-wrap: balance; font-weight: 500; }
+  h1, h2, h3 { text-wrap: balance; font-weight: 600; }
   p { text-wrap: pretty; }
   ::selection { background: color-mix(in oklab, var(--accent) 28%, transparent); }
-  html { scrollbar-color: color-mix(in oklab, var(--fg-3) 60%, transparent) var(--bg); caret-color: var(--accent); accent-color: var(--accent); }
+  html { scrollbar-color: color-mix(in oklab, var(--fg-3) 60%, transparent) var(--bg); caret-color: var(--fg); accent-color: var(--accent); }
   button, summary, select, [role='tab'] { cursor: pointer; }
-  :focus-visible { outline: 2px solid var(--accent); outline-offset: 2px; border-radius: 6px; }
+  :focus-visible { outline: 2px solid var(--fg); outline-offset: 2px; border-radius: 6px; }
   dialog { color: var(--fg); }
   img { max-width: 100%; }
 }
 
 @layer components {
   .wrap { @apply mx-auto w-full px-5 sm:px-8; max-width: 1200px; }
-  .section { padding-block: clamp(4.5rem, 9vw, 7.5rem); }
-  .section-alt { background: var(--bg-alt); }
+  .section { padding-block: clamp(4rem, 8vw, 6.5rem); border-top: 1px solid var(--line); }
   .rule { border-top: 1px solid var(--line); }
 
-  /* Type: size and colour carry hierarchy; weights 400 and 500 only. px at desktop: 56 / 38 / 22 / 19 / 16 / 14 (signage face for the first two) */
-  .t-display { font-family: var(--font-sign); font-size: clamp(1.875rem, 1.1rem + 3.2vw, 3.5rem); font-weight: 500; line-height: 1.08; letter-spacing: -0.03em; }
-  .t-h2 { font-family: var(--font-sign); font-size: clamp(1.5rem, 1.15rem + 1.5vw, 2.375rem); font-weight: 500; line-height: 1.15; letter-spacing: -0.025em; }
-  .t-h3 { font-size: clamp(1.1875rem, 1.1rem + 0.35vw, 1.375rem); font-weight: 500; line-height: 1.3; letter-spacing: -0.01em; }
+  /* Type: Onest only, 400 / 500 / 600 */
+  .t-display { font-size: clamp(2.125rem, 1.35rem + 3.3vw, 3.5rem); font-weight: 600; line-height: 1.1; letter-spacing: -0.03em; }
+  .t-h2 { font-size: clamp(1.625rem, 1.25rem + 1.5vw, 2.25rem); font-weight: 600; line-height: 1.2; letter-spacing: -0.02em; }
+  .t-h3 { font-size: clamp(1.1875rem, 1.1rem + 0.35vw, 1.375rem); font-weight: 600; line-height: 1.3; letter-spacing: -0.01em; }
   .t-lead { font-size: clamp(1.0625rem, 1rem + 0.3vw, 1.1875rem); line-height: 1.55; color: var(--fg-2); }
   .t-small { font-size: 14px; line-height: 1.5; color: var(--fg-3); }
   .fg-2 { color: var(--fg-2); }
   .fg-3 { color: var(--fg-3); }
-  /* The signature: money in till digits, tabular */
-  .num { font-family: var(--font-num); font-variant-numeric: tabular-nums; letter-spacing: -0.02em; }
+  /* Money and phone numbers: marker class, same family as the text around it */
+  .num { letter-spacing: -0.005em; }
 
   .head { @apply max-w-[640px]; }
   .head .t-lead { @apply mt-4; }
 
   .card { background: var(--card); border-radius: 16px; box-shadow: inset 0 0 0 1px var(--line); }
 
-  /* Buttons: 10px radius, 44 tall (36 in the nav). Primary = the brand green, secondary = raised surface + hairline */
+  /* Buttons: 44 tall (36 in the nav). Primary = green, 8px corners; secondary = hairline pill */
   .btn {
-    @apply inline-flex select-none items-center justify-center gap-2 whitespace-nowrap text-[15px] font-medium;
-    min-height: 44px; padding: 10px 18px; border-radius: 10px;
-    transition: background-color 150ms var(--ease), color 150ms var(--ease), transform 150ms var(--ease);
+    @apply inline-flex select-none items-center justify-center gap-2 whitespace-nowrap text-[14px] font-semibold;
+    min-height: 44px; padding: 10px 20px; border-radius: 8px;
+    transition: background-color 150ms var(--ease), color 150ms var(--ease), box-shadow 150ms var(--ease), transform 150ms var(--ease);
   }
   .btn:active { transform: scale(0.98); }
   .btn:disabled { cursor: wait; opacity: 0.6; }
-  .btn-primary { @apply btn; background: var(--accent); color: var(--accent-ink); box-shadow: inset 0 1px 0 rgb(255 255 255 / 0.14); }
-  .btn-secondary { @apply btn; background: var(--raised); color: var(--fg); box-shadow: inset 0 0 0 1px var(--line); }
-  .btn-sm { min-height: 36px; padding: 6px 14px; font-size: 14px; border-radius: 8px; }
+  .btn-primary { @apply btn; background: var(--accent); color: var(--accent-ink); }
+  .btn-secondary { @apply btn font-medium; background: var(--card); color: var(--fg); border-radius: 999px; box-shadow: inset 0 0 0 1px var(--line); }
+  .btn-sm { min-height: 36px; padding: 6px 14px; }
+  .chip { display: inline-flex; align-items: center; min-height: 22px; padding: 1px 10px; border-radius: 999px; font-size: 12px; font-weight: 600; line-height: 1.4; background: var(--accent); color: var(--accent-ink); }
   .link { @apply inline-flex items-center gap-1 font-medium; color: var(--accent); }
   @media (hover: hover) {
     .btn-primary:hover { background: var(--accent-hover); }
-    .btn-secondary:hover { background: color-mix(in oklab, var(--raised) 80%, var(--fg) 8%); }
+    .btn-secondary:hover { box-shadow: inset 0 0 0 1px var(--fg); }
     .link:hover { text-decoration: underline; text-underline-offset: 3px; }
     .icon-btn:hover { color: var(--fg); background: var(--raised); }
   }
   .icon-btn { @apply inline-flex h-10 w-10 items-center justify-center; border-radius: 8px; color: var(--fg-2); transition: color 150ms var(--ease), background-color 150ms var(--ease); }
 
-  /* Segmented control: 10 outside, 7 inside (10 − 3 padding) */
-  .segmented { @apply inline-flex gap-0.5 p-[3px]; border-radius: 10px; background: var(--raised); box-shadow: inset 0 0 0 1px var(--line); }
-  .seg { @apply min-h-[34px] px-3.5 text-[14px] font-medium; border-radius: 7px; color: var(--fg-2); transition: background-color 150ms var(--ease), color 150ms var(--ease); }
-  .seg[aria-pressed='true'], .seg[aria-selected='true'] { background: var(--card); color: var(--fg); box-shadow: 0 1px 2px rgb(0 0 0 / 0.12), inset 0 0 0 1px var(--line); }
-  @media (hover: hover) { .seg:not([aria-pressed='true']):not([aria-selected='true']):hover { color: var(--fg); } }
+  /* Underline tabs: periods, platforms, software screens */
+  .segmented { @apply inline-flex gap-6; box-shadow: inset 0 -1px 0 var(--line); }
+  .seg { @apply min-h-[44px] shrink-0 whitespace-nowrap px-0.5 text-[14px] font-medium; color: var(--fg-2); transition: color 150ms var(--ease); }
+  .seg[aria-pressed='true'], .seg[aria-selected='true'] { color: var(--fg); box-shadow: inset 0 -2px 0 var(--fg); }
+  .seg:focus-visible { outline-offset: -2px; }
+  @media (hover: hover) { .seg:hover { color: var(--fg); } }
 
   .field {
-    @apply min-h-[44px] w-full px-3.5 py-2.5 text-[16px] placeholder:text-[var(--fg-3)];
-    border-radius: 10px; background: var(--bg); color: var(--fg); box-shadow: inset 0 0 0 1px var(--line);
+    @apply min-h-[48px] w-full px-3.5 py-2.5 text-[16px] placeholder:text-[var(--fg-2)];
+    border-radius: 8px; background: var(--card); color: var(--fg); box-shadow: inset 0 0 0 1px var(--control);
   }
-  .field:focus { @apply outline-none; box-shadow: inset 0 0 0 1px var(--accent), 0 0 0 3px color-mix(in oklab, var(--accent) 22%, transparent); }
+  .field:focus { @apply outline-none; box-shadow: inset 0 0 0 2px var(--fg); }
+
+  /* ---------- Cell grid (the calendar pattern): shared hairlines, a picked cell gets a dark outline ---------- */
+  .cells { display: grid; grid-template-columns: repeat(2, minmax(0, 1fr)); border-top: 1px solid var(--line); border-left: 1px solid var(--line); }
+  @media (min-width: 640px) { .cells { grid-template-columns: repeat(3, minmax(0, 1fr)); } }
+  .cell { position: relative; display: flex; flex-direction: column; border-right: 1px solid var(--line); border-bottom: 1px solid var(--line); }
+  .cell[data-on]::after { content: ''; position: absolute; inset: -1px; z-index: 1; border: 2px solid var(--fg); border-radius: 12px; pointer-events: none; }
 
   /* A desktop screenshot: the app is white, so it sits on white with a hairline and one soft fall */
-  .shot { display: block; overflow: hidden; background: #fff; border-radius: 12px; box-shadow: 0 0 0 1px var(--line), var(--shadow-float); }
+  .shot { display: block; overflow: hidden; background: #fff; border-radius: 12px; box-shadow: 0 0 0 1px var(--line); }
 }
 
 /* Lazy images fade in once decoded instead of popping in. The LCP image skips this. */
@@ -146,52 +134,31 @@
   .stage-phone { left: 66cqw; top: 6cqw; width: 31cqw; }
 }
 
-/* ---------- Hero motto badge: the proverb in the hero's empty right side on wide screens, its foot level with
+/* ---------- Hero motto card: the proverb in the hero's empty right side on wide screens, its foot level with
    the actions; in the flow under the actions on narrower screens. ---------- */
-.motto { position: relative; max-width: 360px; margin-top: 32px; padding: 18px 20px 16px; border-radius: 14px; background: var(--raised);
-  box-shadow: var(--shadow-float); }
-.motto-quote { font-family: var(--font-sign); font-size: clamp(1.0625rem, 1rem + 0.35vw, 1.25rem); line-height: 1.25; letter-spacing: -0.02em; }
+.motto { position: relative; max-width: 360px; margin-top: 32px; padding: 20px; border-radius: 16px; box-shadow: inset 0 0 0 1px var(--line); }
+.motto-quote { font-size: clamp(1.125rem, 1.05rem + 0.35vw, 1.3125rem); font-weight: 600; line-height: 1.3; letter-spacing: -0.01em; }
 @media (min-width: 1280px) {
   .motto { position: absolute; right: 0; bottom: 0; margin: 0; max-width: 340px; }
 }
 
-/* ---------- Glazed cobalt tile hall: the closing. 64px tiles with darker grout, and the hall's
-   padding is whole tiles so the content block starts and ends on a grout line. ---------- */
-.hall {
-  background-color: var(--cobalt); color: var(--on-cobalt);
-  background-image: linear-gradient(rgb(6 16 46 / 0.45) 2px, transparent 2px), linear-gradient(90deg, rgb(6 16 46 / 0.45) 2px, transparent 2px);
-  background-size: 64px 64px; background-position: center top;
-  padding-block: 64px; min-height: calc(64px * 5);
-}
-@media (min-width: 768px) { .hall { padding-block: 128px; min-height: calc(64px * 7); } }
-.hall .fg-2, .hall .t-lead, .hall .t-small { color: var(--on-cobalt-2); }
-
 /* Phone gallery */
 .phone-img { filter: drop-shadow(0 16px 24px rgb(0 0 0 / 0.22)); }
 
-/* ---------- Navigation: a line map. Stops sit on one green line; the current stop fills. ---------- */
+/* ---------- Navigation: a plain top bar with underline tabs ---------- */
 .site-header { position: fixed; inset: 0 0 auto; z-index: 50; height: 60px; background: var(--bg); box-shadow: 0 1px 0 var(--line); }
-.line-map > li { position: relative; }
-.line-map > li::before { content: ''; position: absolute; top: 13px; left: 0; right: 0; height: 2px; background: var(--accent); }
-.line-map > li:first-child::before { left: 50%; }
-.line-map > li:last-child::before { right: 50%; }
-.nav-link { position: relative; display: flex; flex-direction: column; align-items: center; gap: 5px; padding: 9px 12px 4px; font-size: 13px; line-height: 1.2; color: var(--fg-2); white-space: nowrap; transition: color 150ms var(--ease); }
-.nav-link::before { content: ''; width: 10px; height: 10px; border-radius: 50%; background: var(--bg); box-shadow: inset 0 0 0 2px var(--accent); transition: background-color 150ms var(--ease), scale 150ms var(--ease); }
+.nav-link { display: flex; align-items: center; height: 60px; margin-inline: 10px; font-size: 14px; font-weight: 500; color: var(--fg-2); white-space: nowrap; transition: color 150ms var(--ease); }
 .nav-link:hover { color: var(--fg); }
-.nav-link[aria-current='true'] { color: var(--fg); }
-.nav-link[aria-current='true']::before { background: var(--accent); scale: 1.3; }
-/* The phone menu is the same line, vertical */
-.menu-map { position: relative; }
-.menu-map::before { content: ''; position: absolute; left: 7px; top: 28px; bottom: 28px; width: 3px; border-radius: 2px; background: var(--accent); }
-.menu-map > a { position: relative; padding-left: 36px; }
-.menu-map > a::before { content: ''; position: absolute; left: 0; top: 50%; width: 17px; height: 17px; margin-top: -8.5px; border-radius: 50%; background: var(--bg); box-shadow: inset 0 0 0 3px var(--accent); }
-.menu-map > a[aria-current='true']::before { background: var(--accent); }
+.nav-link[aria-current='true'] { color: var(--fg); box-shadow: inset 0 -2px 0 var(--fg); }
+.nav-link:focus-visible { outline-offset: -4px; }
+.menu-link { @apply flex min-h-[56px] items-center text-[18px] font-medium; color: var(--fg-2); box-shadow: inset 0 -1px 0 var(--line); }
+.menu-link[aria-current='true'] { color: var(--fg); box-shadow: inset 0 -2px 0 var(--fg); }
 
 /* ---------- Native dialogs: full-screen menu + modal. Fade with @starting-style; the top layer handles focus and Esc. ---------- */
 dialog.menu, dialog.modal { padding: 0; border: 0; background: var(--bg); transition: opacity 200ms var(--ease), translate 200ms var(--ease), display 200ms allow-discrete, overlay 200ms allow-discrete; }
 dialog.menu { margin: 0; width: 100%; max-width: none; height: 100dvh; max-height: none; }
 dialog.menu::backdrop { background: transparent; }
-dialog.modal { margin: auto; width: calc(100% - 2rem); border-radius: 20px; max-height: 90dvh; overflow-y: auto; background: var(--card); box-shadow: inset 0 0 0 1px var(--line), var(--shadow-float); }
+dialog.modal { margin: auto; width: calc(100% - 2rem); border-radius: 16px; max-height: 90dvh; overflow-y: auto; background: var(--card); box-shadow: inset 0 0 0 1px var(--line), var(--shadow-float); }
 dialog.modal::backdrop { background: rgb(12 11 10 / 0.55); transition: opacity 200ms, display 200ms allow-discrete, overlay 200ms allow-discrete; }
 dialog:not([open]) { opacity: 0; }
 dialog.modal:not([open]) { translate: 0 8px; }
@@ -213,7 +180,7 @@ body:has(dialog[open]) .sticky-bar { display: none; }
 .faq details[open]::details-content { block-size: auto; }
 
 /* ---------- Rolling digits (NumberRoll): each digit is a 0–9 column that slides to its value ---------- */
-.roll { display: inline-flex; font-family: var(--font-num); font-variant-numeric: tabular-nums; }
+.roll { display: inline-flex; font-variant-numeric: tabular-nums; }
 .roll-col { display: inline-block; height: 1lh; overflow: hidden; }
 .roll-col > span { display: flex; flex-direction: column; translate: 0 calc(var(--v) * -1lh); transition: translate 500ms var(--ease); }
 .roll-col > span > i { font-style: normal; height: 1lh; }

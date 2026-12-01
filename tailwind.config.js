@@ -4,7 +4,7 @@ export default {
   content: ['./index.html', './src/**/*.{js,jsx}'],
   theme: {
     extend: {
-      // Onest (self-hosted, see index.css); Unbounded and the digits-only mono are set via CSS variables.
+      // Onest, self-hosted (see index.css).
       fontFamily: { sans: ['var(--font)'] },
     },
   },

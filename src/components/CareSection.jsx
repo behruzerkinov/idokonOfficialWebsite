@@ -7,7 +7,7 @@ export const CareSection = ({ t, lang }) => {
   const hours = SITE.supportHours?.[lang];
   const items = [[DatabaseBackup, c.migration], [GraduationCap, c.training], [Headset, c.support]];
   return (
-    <section id="support" className="section section-alt">
+    <section id="support" className="section">
       <div className="wrap grid gap-10 lg:grid-cols-[minmax(0,5fr)_minmax(0,7fr)] lg:gap-16">
         <header className="head">
           <h2 className="t-h2">{c.title}</h2>

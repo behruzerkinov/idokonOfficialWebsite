@@ -3,7 +3,7 @@ import { SITE, formatPhone } from '../data/site';
 
 /** Native exclusive accordion (<details name>); questions the page can't answer go to the call centre. */
 export const FaqAccordion = ({ t }) => (
-  <section id="faq" className="section section-alt">
+  <section id="faq" className="section">
     <div className="wrap grid gap-10 lg:grid-cols-[minmax(0,5fr)_minmax(0,7fr)] lg:gap-16">
       <header className="head lg:sticky lg:top-24 lg:self-start">
         <h2 className="t-h2">{t.faq.title}</h2>

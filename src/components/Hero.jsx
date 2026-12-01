@@ -8,7 +8,7 @@ export const HERO_SIZES = '(min-width: 1200px) 932px, (min-width: 640px) 78vw, 8
 
 /**
  * Left-aligned statement over the product. The stage is a device pair: the till on the desktop,
- * the payment step of the same sale on a phone straddling its edge. The proverb is a badge: in the hero's
+ * the payment step of the same sale on a phone straddling its edge. The proverb is a card: in the hero's
  * empty right side on wide screens, level with the actions; under the actions everywhere else.
  */
 export const Hero = ({ t, onOpenDemo, onOpenLightbox }) => {

@@ -214,3 +214,17 @@ test('mobile gallery: real screenshots, platform switch', async ({ page }) => {
   await expect(g.locator('img[alt^="Android"]')).toHaveCount(3);
   await expect(g.locator('source[type="image/avif"]').first()).toHaveAttribute('srcset', /-300\.avif 300w/);
 });
+
+test('theme: follows the device until the visitor picks one', async ({ page }) => {
+  await page.setViewportSize({ width: 1440, height: 900 });
+  await page.emulateMedia({ colorScheme: 'light' });
+  await page.goto('/');
+  const html = page.locator('html');
+  await expect(html).not.toHaveClass(/dark/);
+  await page.emulateMedia({ colorScheme: 'dark' });
+  await expect(html).toHaveClass(/dark/);
+  await page.locator('header .icon-btn[aria-label]').first().click();
+  await expect(html).not.toHaveClass(/dark/);
+  await page.reload();
+  await expect(html).not.toHaveClass(/dark/);
+});
