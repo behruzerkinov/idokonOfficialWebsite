@@ -166,6 +166,13 @@ Marketing site for **iDokon** (shop POS software, Uzbekistan). React 19 + Vite 6
       "Records: root DESIGN.md rewritten; design-system/ proposal folder and the old .impeccable/design.json removed; surface brief updated.",
       "Checks: build, i18n (224 keys), 8 API tests, 23 e2e (1 skipped offline, new theme test); no page overflow, clipped buttons or layout shift in uz/ru/en at 360, 375, 1024 and 1440. Lighthouse mobile 96/100/100/100, desktop 100/100/100/100."
     ]
+  },
+  {
+    "date": "2026-12-01",
+    "summary": "Design checker: ignore three false broken-image warnings.",
+    "changes": [
+      ".impeccable/config.json ignores broken-image in HardwareMarketplace.jsx and Hero.jsx: the flagged tags are the <Img> component, which sets a real src. No site code changed."
+    ]
   }
 ]
 ```

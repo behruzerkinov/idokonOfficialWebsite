@@ -1,0 +1,26 @@
+{
+  "detector": {
+    "ignoreRules": [],
+    "ignoreFiles": [],
+    "ignoreValues": [
+      {
+        "rule": "broken-image",
+        "value": "*",
+        "files": [
+          "src/components/HardwareMarketplace.jsx"
+        ],
+        "createdAt": "2026-12-01T13:29:48.289Z",
+        "reason": "Agent verified: flagged tags are the <Img> component, which builds src and srcSet from name (src/components/Img.jsx)"
+      },
+      {
+        "rule": "broken-image",
+        "value": "*",
+        "files": [
+          "src/components/Hero.jsx"
+        ],
+        "createdAt": "2026-12-01T13:29:48.520Z",
+        "reason": "Agent verified: flagged tags are the <Img> component, which builds src and srcSet from name (src/components/Img.jsx)"
+      }
+    ]
+  }
+}
