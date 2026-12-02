@@ -45,6 +45,9 @@
     --gap: clamp(6px, 1vw, 14px);
     --panel-r: clamp(24px, 3.2vw, 44px);
     --tile-r: clamp(18px, 2vw, 24px);
+    /* Selection, everywhere (devices, filters, screen tabs): a green tint with a thin green ring. Hover only lifts the surface. */
+    --sel-bg: color-mix(in oklab, var(--accent) 11%, var(--bg));
+    --sel-ring: inset 0 0 0 1.5px var(--accent);
     --ease: cubic-bezier(0.22, 1, 0.36, 1);
     --font: 'Onest', 'Onest Fallback', -apple-system, BlinkMacSystemFont, 'Segoe UI', Roboto, Arial, sans-serif;
   }
@@ -111,8 +114,8 @@
   .link { @apply inline-flex items-center gap-1 font-medium; color: var(--accent); }
   @media (hover: hover) {
     .btn-primary:not(:disabled):hover { background: var(--accent-hover); translate: 0 -2px; box-shadow: 0 8px 18px -8px var(--accent); }
-    button.shot:hover { box-shadow: 0 0 0 2px var(--fg); }
-    .btn-secondary:hover { box-shadow: inset 0 0 0 1px var(--fg); }
+    button.shot:hover { box-shadow: 0 0 0 1px var(--line), 0 14px 32px -18px rgb(0 0 0 / 0.4); }
+    .btn-secondary:hover { background: var(--raised); }
     .link:hover { text-decoration: underline; text-underline-offset: 3px; }
     .icon-btn:hover { color: var(--fg); background: var(--raised); }
   }
@@ -121,14 +124,14 @@
   /* Underline tabs: periods, platforms */
   .segmented { @apply inline-flex gap-6; box-shadow: inset 0 -1px 0 var(--line); }
   .seg { @apply min-h-[44px] shrink-0 whitespace-nowrap px-0.5 text-[14px] font-medium; color: var(--fg-2); transition: color 150ms var(--ease); }
-  .seg[aria-pressed='true'], .seg[aria-selected='true'] { color: var(--fg); box-shadow: inset 0 -2px 0 var(--fg); }
+  .seg[aria-pressed='true'], .seg[aria-selected='true'] { color: var(--fg); box-shadow: inset 0 -2px 0 var(--accent); }
   .seg:focus-visible { outline-offset: -2px; }
   @media (hover: hover) { .seg:hover { color: var(--fg); } }
 
   /* Filter chips (hardware categories) */
   .filter { @apply min-h-[40px] whitespace-nowrap rounded-full px-4 text-[14px] font-medium; color: var(--fg-2); box-shadow: inset 0 0 0 1px var(--line); transition: color 150ms var(--ease), background-color 150ms var(--ease); }
-  .filter[aria-pressed='true'] { background: var(--fg); color: var(--card); box-shadow: none; }
-  @media (hover: hover) { .filter:not([aria-pressed='true']):hover { color: var(--fg); box-shadow: inset 0 0 0 1px var(--fg); } }
+  .filter[aria-pressed='true'] { background: var(--sel-bg); color: var(--accent); box-shadow: var(--sel-ring); }
+  @media (hover: hover) { .filter:not([aria-pressed='true']):hover { color: var(--fg); background: var(--raised); } }
 
   .field {
     @apply min-h-[48px] w-full px-3.5 py-2.5 text-[16px] placeholder:text-[var(--fg-2)];
@@ -139,8 +142,9 @@
   /* Hardware cells: a picked cell gets a dark outline */
   .cells { display: grid; grid-template-columns: repeat(2, minmax(0, 1fr)); gap: 10px; }
   @media (min-width: 640px) { .cells { grid-template-columns: repeat(3, minmax(0, 1fr)); } }
-  .cell { position: relative; display: flex; flex-direction: column; border-radius: var(--tile-r); background: var(--bg); }
-  .cell[data-on]::after { content: ''; position: absolute; inset: 0; z-index: 1; border: 2px solid var(--fg); border-radius: inherit; pointer-events: none; }
+  .cell { position: relative; display: flex; flex-direction: column; border-radius: var(--tile-r); background: var(--bg); transition: background-color 200ms var(--ease), box-shadow 200ms var(--ease); }
+  .cell[data-on] { background: var(--sel-bg); box-shadow: var(--sel-ring); }
+  @media (hover: hover) { .cell:not([data-on]):hover { background: var(--raised); } }
 
   /* A desktop screenshot: the app is white, so it sits on white with a hairline */
   .shot { display: block; overflow: hidden; background: #fff; border-radius: 12px; box-shadow: 0 0 0 1px var(--line); }
@@ -205,9 +209,9 @@
 @media (min-width: 1024px) { .tour-tabs { flex-direction: column; overflow: visible; } }
 .tour-tab { display: flex; min-height: 48px; flex-shrink: 0; align-items: center; justify-content: space-between; gap: 12px; padding: 10px 18px; border-radius: 16px; font-weight: 600; text-align: left; color: var(--fg-2); box-shadow: inset 0 0 0 1px var(--line); transition: color 150ms var(--ease), background-color 150ms var(--ease); }
 @media (min-width: 1024px) { .tour-tab { min-height: 64px; font-size: 18px; } }
-.tour-tab[aria-selected='true'] { background: var(--fg); color: var(--card); box-shadow: none; }
+.tour-tab[aria-selected='true'] { background: var(--sel-bg); color: var(--accent); box-shadow: var(--sel-ring); }
 .tour-tab:focus-visible { outline-offset: 2px; }
-@media (hover: hover) { .tour-tab:not([aria-selected='true']):hover { color: var(--fg); box-shadow: inset 0 0 0 1px var(--fg); } }
+@media (hover: hover) { .tour-tab:not([aria-selected='true']):hover { color: var(--fg); background: var(--raised); } }
 .tour-tab .arrow { opacity: 0; transition: opacity 150ms var(--ease); }
 .tour-tab[aria-selected='true'] .arrow { opacity: 1; }
 
@@ -274,28 +278,27 @@ body:has(dialog[open]) .sticky-bar { display: none; }
   .sticky-bar { animation: none; }
 }
 
-/* ---------- One sale, scroll-scrubbed (oil-motion, frame-scrub): a tall track with a pinned stage.
-   Wide screens: the steps on the left, the film on the right. ---------- */
+/* ---------- One sale on the phone: three real screens in a row (a swipeable row on phones). Both platforms stay mounted
+   in one grid cell, so the iOS / Android switch is a cross-fade with nothing to wait for. ---------- */
 .film .segmented { box-shadow: inset 0 -1px 0 var(--stage-line); }
 .film .seg { color: var(--on-stage-2); }
 .film .seg[aria-pressed='true'] { color: var(--on-stage); box-shadow: inset 0 -2px 0 var(--stage-accent); }
-.film-track { height: 320vh; }
-.film-pin { position: sticky; top: 76px; height: calc(100vh - 76px); height: calc(100svh - 76px); display: grid; align-content: center; gap: 16px; }
-@media (min-width: 1024px) { .film-pin { grid-template-columns: minmax(0, 4fr) minmax(0, 7fr); align-items: center; gap: 48px; } .film-pin .film-frame { order: 2; } }
-.film-frame { width: 100%; max-width: min(100%, calc((100svh - 76px - 200px) * 4 / 3)); margin-inline: auto; aspect-ratio: 4 / 3; }
-@media (min-width: 1024px) { .film-frame { max-width: min(100%, calc((100svh - 140px) * 4 / 3)); } }
-.film-frame > * { display: block; width: 100%; height: 100%; object-fit: contain; }
-.film-frame > video { mask-image: linear-gradient(90deg, transparent, #000 8%, #000 92%, transparent), linear-gradient(#000 92%, transparent); mask-composite: intersect; }
-.film-frame > img { mask-image: linear-gradient(90deg, transparent, #000 5%, #000 95%, transparent), linear-gradient(transparent, #000 6%, #000 94%, transparent); mask-composite: intersect; }
-.film-step { padding: 16px 0 16px 20px; box-shadow: inset 2px 0 0 var(--stage-line); transition: box-shadow 200ms var(--ease), opacity 200ms var(--ease); opacity: 0.75; }
-.film-step[aria-current='step'] { box-shadow: inset 3px 0 0 var(--stage-accent); opacity: 1; }
-/* Phones: one step at a time, all three stacked in one cell so the block keeps the tallest step's height and the film never moves */
-@media (max-width: 1023px) { .film-steps { display: grid; } .film-step { grid-area: 1 / 1; } .film-step:not([aria-current='step']) { visibility: hidden; } }
-@media (prefers-reduced-motion: reduce) {
-  .film-track { height: auto; }
-  .film-pin { position: static; height: auto; padding-block: 24px 48px; }
-  .film-step { opacity: 1; box-shadow: inset 3px 0 0 var(--stage-accent); }
-  @media (max-width: 1023px) { .film-steps { display: block; } .film-step:not([aria-current='step']) { visibility: visible; } }
+.sale { display: grid; grid-auto-flow: column; grid-auto-columns: min(68vw, 280px); gap: 16px; overflow-x: auto; scroll-snap-type: x mandatory; scrollbar-width: none; overscroll-behavior-x: contain; margin-inline: -20px; padding: 8px 20px 4px; scroll-padding-inline: 20px; }
+.sale::-webkit-scrollbar { display: none; }
+.sale > li { scroll-snap-align: start; }
+@media (min-width: 900px) { .sale { grid-auto-flow: row; grid-template-columns: repeat(3, minmax(0, 1fr)); gap: clamp(16px, 3vw, 40px); overflow: visible; margin: 0; padding: 0; } }
+.sale-shot { display: grid; padding: clamp(20px, 3vw, 36px) clamp(28px, 5vw, 56px) 0; border-radius: var(--tile-r); background: rgb(255 255 255 / 0.06); overflow: hidden; }
+.sale-shot > * { grid-area: 1 / 1; transition: opacity 250ms var(--ease); filter: drop-shadow(0 16px 24px rgb(0 0 0 / 0.35)); }
+.sale-shot > [data-off] { opacity: 0; }
+/* Crop each phone at about two thirds so the three sit level; the screens' tops carry the content */
+.sale-shot { aspect-ratio: 4 / 5; }
+.sale-num { display: inline-flex; width: 28px; height: 28px; align-items: center; justify-content: center; border-radius: 999px; background: var(--stage-accent); color: #06200f; font-size: 14px; font-weight: 800; }
+/* Phones rise into place as the row scrolls in: a CSS view timeline on the compositor, no script, no scroll hijacking */
+@media (prefers-reduced-motion: no-preference) and (min-width: 900px) {
+  @supports (animation-timeline: view()) {
+    .sale > li .sale-shot > * { animation: phone-rise linear both; animation-timeline: view(); animation-range: entry calc(var(--i) * 8%) cover calc(30% + var(--i) * 8%); }
+    @keyframes phone-rise { from { translate: 0 18%; } }
+  }
 }
 
 /* ---------- Dark panels: the hero, the film, the popular plan and the closing ---------- */

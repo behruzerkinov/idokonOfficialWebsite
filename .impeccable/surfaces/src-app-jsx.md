@@ -15,6 +15,6 @@ THESIS: One sale, followed to the last so'm (2026-12-01).
 
 FIRST VIEWPORT: A deep-green panel under a floating pill nav: a very large centred headline with the key phrase in green, one sentence, the two actions, three claim pills, then the real till and phone rising out of the panel's lower edge.
 
-SIGNATURE: Scrolling plays one sale on the phone.
+SIGNATURE: One sale in three real phone screens, iOS or Android at a tap.
 
 RECORD: DESIGN.md.

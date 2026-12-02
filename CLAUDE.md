@@ -20,8 +20,7 @@ Marketing site for **iDokon** (shop POS software, Uzbekistan). React 19 + Vite 6
 
 - `src/data/site.js`: facts (phones, links, plans and prices, claims, `leadsEnabled`), `formatNum` / `formatPrice`.
 - `src/data/translations.js`: all copy, same keys in every language (`bun run check:i18n`).
-- `src/index.css`: tokens (light-dark plus the `--stage` green), Onest only (400–900), type scale, cards, buttons, underline tabs, cell grid, hero, sale film, closing reveal, dialogs, FAQ, `NumberRoll`.
-- `scripts/film.mjs` (needs ffmpeg and Chrome): renders the one-sale films in `public/film/` from `assets/phones/`; its stage colour must match `--stage`.
+- `src/index.css`: tokens (light-dark plus the `--stage` green), Onest only (400–900), type scale, cards, buttons, underline tabs, cell grid, hero, phone-app row, closing reveal, dialogs, FAQ, `NumberRoll`.
 - `public/fonts/`: self-hosted Onest (latin, latin-ext, cyrillic), OFL; Latin: `font-display: optional` + preload. Cyrillic: `swap`, preloaded by `index.html` when Russian is saved.
 - `src/components/Img.jsx` + `scripts/images.mjs` (`bun run images`, needs ffmpeg): masters live in `assets/` (screens, hardware, phones), responsive AVIF/WebP go to `public/img/`; phone screenshots keep their transparency (AVIF alpha plane). Every image has width/height; lazy ones fade in once decoded.
 - `src/components/icons.jsx`: inline line icons (Lucide paths), no icon package.
@@ -219,6 +218,17 @@ Marketing site for **iDokon** (shop POS software, Uzbekistan). React 19 + Vite 6
       "How it works and care merged into one 'start and support' panel (numbered steps, training, call centre with both numbers); HowItWorks.jsx deleted, the duplicate care.migration copy removed. FAQ sits beside contact; contact is on the stage.",
       "Fonts: metric-matched 'Onest Fallback' (Arial/Roboto at 104.5%), so a late Cyrillic font no longer re-wraps the hero (CLS with the font forced 700 ms late: 0.22 before, 0.003 after).",
       "Checks: build, i18n (223 keys), 8 API tests, 25 e2e passed (1 skipped offline; new hardware filter test); no overflow, clipped controls or layout shift in uz/ru/en at 360/375/1024/1440. Lighthouse mobile 94-97/100/100/100 (one 85 run under load), desktop 100/100/100/100."
+    ]
+  },
+  {
+    "date": "2026-12-02",
+    "summary": "Owner feedback: no dark borders on hover or select; the phone-app section rebuilt without the scroll-scrubbed video.",
+    "changes": [
+      "Selection language: one green tint with a thin green ring (--sel-bg, --sel-ring) for picked devices, hardware filters and software screen tabs; underline tabs use a green underline. Hover only lifts the surface (--raised) on devices, filters, tabs and secondary buttons; screenshots get a soft shadow instead of a dark ring.",
+      "Phone app: the scroll-wheel video scrub and its pinned track are gone. The three real screens of one sale (catalog, cart, payment) stand side by side, numbered with captions; on phones they are a swipeable snap row. iOS and Android images are both mounted in each cell and load lazily together, so the platform switch is an instant 250 ms cross-fade with nothing to wait for. Phones rise into their tiles on a CSS view timeline (wide screens, no script, off with reduced motion).",
+      "Images: 300/600 px AVIF with WebP fallback chosen by srcset (5-25 KB each), lazy, fade in once decoded. Removed public/film (about 8 MB of video and posters) and scripts/film.mjs.",
+      "Tests: replaced the film tests with a phone-app test (three screens, both platforms mounted, instant switch) and a green-selection test for picked devices.",
+      "Checks: build, i18n (223 keys), 8 API tests, 25 e2e passed (1 skipped offline); no page overflow and CLS 0 in uz/ru/en at 360/375/1024/1440. Lighthouse mobile 87-93/100/100/100, desktop 100/100/100/100."
     ]
   }
 ]

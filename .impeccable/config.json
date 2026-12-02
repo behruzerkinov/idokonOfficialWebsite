@@ -47,6 +47,15 @@
         ],
         "createdAt": "2026-12-01T15:23:42.411Z",
         "reason": "Claude: flagged tag is the <Img> component, which builds src and srcSet from name (src/components/Img.jsx)"
+      },
+      {
+        "rule": "broken-image",
+        "value": "*",
+        "files": [
+          "src/components/MobileAppSection.jsx"
+        ],
+        "createdAt": "2026-12-02T12:54:09.527Z",
+        "reason": "Claude: flagged tag is the <Img> component, which builds src and srcSet from name (src/components/Img.jsx)"
       }
     ]
   }

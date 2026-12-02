@@ -64,8 +64,6 @@ Source of truth: `src/index.css`. Redesigned on 2026-12-01 from the site's meani
 |---|---|
 | awwwards | concept, page order, opening screen and display type |
 | awesome-design-md | token structure, borrowed from its Wise study (heavy near-black display, sage-tinted ground, large radii, pill buttons); the green and font stay iDokon's |
-| animate | the sale film, `scripts/film.mjs`: deterministic frames from the owner's real screenshots, no text |
-| oil-motion | scroll-scrubbed playback (`MobileAppSection.jsx`): all-keyframe video, one seek at a time, still image for reduced motion or data saver |
 | hallmark | features, business types, popular plan |
 | design-taste-frontend | software screens and hardware catalogue: real product images, equal edges |
 | clone-site | analysis of the public idokon.uz to check facts (`docs/teardown-idokon.uz.md`) |
@@ -77,7 +75,7 @@ Source of truth: `src/index.css`. Redesigned on 2026-12-01 from the site's meani
 
 Sage-tinted ground, white cards, near-black text, one green. Contrast (light / dark): text 16.4 / 16.6, secondary text 7.0 / 8.3, text on green 5.4 / 7.6.
 
-**The stage** (`--stage`, deep green, same in both themes) is the hero panel, the sale film, the proverb tile, the popular plan, the call-centre tile, the "other systems" tile, contact and the closing: the dark beats of the page. `.stage-card` re-points the tokens, so components inside need no theme branches. The theme follows the device until the visitor uses the toggle.
+**The stage** (`--stage`, deep green, same in both themes) is the hero panel, the phone-app panel, the proverb tile, the popular plan, the call-centre tile, the "other systems" tile, contact and the closing: the dark beats of the page. `.stage-card` re-points the tokens, so components inside need no theme branches. The theme follows the device until the visitor uses the toggle.
 
 ## Type
 
@@ -93,7 +91,7 @@ Order and layout (rebuilt 2026-12-01):
 2. Partners: a caption cell and one cell per company.
 3. Features: a bento (till speed as the big tile with the till screen bleeding off its corner; setup with its verified minute count set huge; cashiers; reports; the proverb on the stage; shop formats across the foot).
 4. Software: the four screens behind a vertical tab list (horizontal on phones), four points as tiles under it.
-5. Phone app: a stage panel; the pinned film on the right with the steps as a vertical list on the left (one step at a time on phones).
+5. Phone app: a stage panel; the three real screens of one sale (catalog, cart, payment) side by side, each numbered with its caption; a swipeable row on phones. iOS and Android are both mounted in each cell, so switching is an instant cross-fade.
 6. Integrations: five logo cells (logo, kind, what it does), the three terms of moving over and the "other systems" tile.
 7. Plans: period tabs, Start and Standart on tiles, Premium wider and on the stage.
 8. Hardware: category filters, a cell grid, and the total printed as a till receipt (picked lines, dashed rules, torn foot) in a sticky side column.
@@ -103,11 +101,15 @@ Order and layout (rebuilt 2026-12-01):
 
 ## Motion
 
-Scroll-driven film, digit roll, tab cross-fade, closing-word reveal (CSS view timeline), dialog fade, FAQ height, image fade, mobile call bar. Everything is visible and still under reduced motion. Runtime dependencies stay react and react-dom.
+Phones rising into their tiles (CSS view timeline, wide screens), digit roll, tab cross-fade, closing-word reveal (CSS view timeline), dialog fade, FAQ height, image fade, mobile call bar. Everything is visible and still under reduced motion. Runtime dependencies stay react and react-dom.
 
 ## Do and don't
 
 - Do show real screens, real hardware and real prices only.
 - Do keep green for actions, the headline's key phrase and status.
 - Don't add a second typeface, eyebrow labels or card shadows. Keep the stage for the dark beats listed above.
-- Don't put text inside the film; captions are HTML so all three languages share one video.
+- Don't scrub video with the scroll wheel or pin sections; motion rides the compositor (CSS view timelines) and never holds the page.
+
+## Selection
+
+One selection language: a green tint (`--sel-bg`) with a thin green ring (`--sel-ring`), used by picked devices, hardware filters and the software screen tabs; underline tabs use a green underline. Hover only lifts the surface (`--raised`); no dark borders on hover or select.
